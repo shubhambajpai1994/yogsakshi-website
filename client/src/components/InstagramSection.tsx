@@ -127,6 +127,15 @@ export default function InstagramSection() {
                       src={mediaUrl(post.image)}
                       alt={alt || curatedAlt}
                       loading="lazy"
+                      onError={(e) => {
+                        // Instagram CDN links expire: fall back to the bundled reel image for this slot.
+                        const img = e.currentTarget;
+                        const fallback = asset(CURATED[i % CURATED.length].image);
+                        if (img.dataset.fallback !== '1') {
+                          img.dataset.fallback = '1';
+                          img.src = fallback;
+                        }
+                      }}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#3E4939]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
