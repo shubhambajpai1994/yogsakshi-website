@@ -1,0 +1,22 @@
+# deps
+node_modules/
+
+# builds (client/dist = GitHub Pages output, built by .github/workflows/deploy.yml)
+client/dist/
+client/dist-demo/
+*.tsbuildinfo
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# logs / OS / editors
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+
+# local review screenshots (large)
+review/

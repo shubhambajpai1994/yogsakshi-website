@@ -1,0 +1,40 @@
+# Checks every pull request: type-check, backend tests, and all three builds.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Backend tests (backend-gas)
+        run: npm test --workspaces --if-present
+
+      - name: Build (custom-domain base "/")
+        run: npm run build
+
+      - name: Build (GitHub Pages sub-path)
+        run: npm run build:pages
+        env:
+          PAGES_BASE: /${{ github.event.repository.name }}/
+
+      - name: Build (static demo)
+        run: npm run build:demo

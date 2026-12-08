@@ -1,0 +1,31 @@
+{
+  "name": "yogsakshi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Yog Sakshi Studio — public site + admin portal (GitHub Pages) with a Google Apps Script + Google Sheets backend",
+  "workspaces": [
+    "client",
+    "backend-gas"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,client -c green,cyan \"npm run dev -w backend-gas\" \"npm run dev -w client\"",
+    "dev:frontend": "MOCK_API=1 npm run dev -w client",
+    "build": "npm run build -w client",
+    "build:pages": "npm run build:pages -w client",
+    "build:demo": "npm run build:demo -w client",
+    "preview": "npm run preview -w client",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "fetch-assets": "node scripts/fetch-assets.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "vite": "npm:rolldown-vite@^7.3.1"
+  }
+}

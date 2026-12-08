@@ -1,0 +1,528 @@
+{
+  "testimonials": [
+    {
+      "_id": "6acb54061b7eb4b8d1b4a43e",
+      "sourceKey": "client-2026-10-06-1",
+      "__v": 0,
+      "author": "Janani",
+      "city": "",
+      "createdAt": "2026-10-11T09:16:54.486Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve been attending Sakshi’s classes for the past three months, and the progress I’ve experienced has been incredible. When I started, I could barely complete 10 Surya Namaskars properly. Today, I can complete 70 continuously without taking a break during the 108 Surya Namaskar practice. It feels like such a proud achievement for me.\n\nWhat I love most is that every class brings something new to learn and improve. Sakshi’s guidance and motivation have helped me build not just strength and flexibility, but also consistency, discipline and confidence. I genuinely look forward to every class."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a43f",
+      "sourceKey": "client-2026-10-06-2",
+      "__v": 0,
+      "author": "NEHA BHANDARI",
+      "city": "Nagpur",
+      "createdAt": "2026-10-11T09:16:54.485Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I joined Sakshi’s yoga classes initially for one month, and within just a few sessions, I was enjoying the experience so much that I decided to continue for another three months. The classes are engaging, well-guided and something I genuinely look forward to. I’m happy to continue my yoga journey with Sakshi."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a440",
+      "sourceKey": "client-2026-10-06-3",
+      "__v": 0,
+      "author": "BHAVYA",
+      "city": "Delhi",
+      "createdAt": "2026-10-11T09:16:54.484Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve had a wonderful experience with Sakshi and her team. I have attended sessions with different trainers, and every single class has been excellent. The consistency, quality of instruction, and positive energy across the team are truly commendable.\n\nI’m grateful to have Sakshi and her team as an integral part of my yoga journey. Their guidance, support and motivation have made the experience truly meaningful."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a441",
+      "sourceKey": "client-2026-10-06-4",
+      "__v": 0,
+      "author": "MINI KHANNA",
+      "city": "Chandigarh",
+      "createdAt": "2026-10-11T09:16:54.483Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve been attending Sakshi’s yoga classes for almost a month, and the experience has been wonderful. Her sessions are energetic, thoughtfully structured and have already helped me feel stronger, more balanced and at peace.\n\nDespite having a hectic schedule, I’ve started seeing positive changes and have also made progress towards my fitness goals. What I appreciate most is Sakshi’s dedication, personal attention and the way she makes every session both challenging and enjoyable.\n\nHer classes have given me so much more than fitness—they’ve helped me build strength, balance and a genuine sense of calm. I’m excited to continue this journey and reach my goals with her guidance."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a442",
+      "sourceKey": "client-2026-10-06-5",
+      "__v": 0,
+      "author": "MEENAKSHI SHARMA",
+      "city": "Bangalore",
+      "createdAt": "2026-10-11T09:16:54.482Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "Sakshi is an amazing instructor whose passion for teaching is truly inspiring. She creates a positive and supportive environment where learning feels enjoyable, motivating and accessible.\n\nI’m genuinely happy to be a part of Yog Sakshi and look forward to continuing this beautiful journey. Her guidance has motivated me to keep learning, growing and becoming more consistent with my practice. I’m excited to continue learning under her guidance for many more months to come."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a443",
+      "sourceKey": "client-2026-10-06-6",
+      "__v": 0,
+      "author": "SHRUTI SOLANKI",
+      "city": "Udaipur",
+      "createdAt": "2026-10-11T09:16:54.481Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "When I first joined yoga, I wasn’t sure it would be for me or whether I’d be able to stay consistent. But after discovering Sakshi’s page, I felt encouraged to give it a try—and I’m so glad I did.\n\nEvery session has helped me grow, both physically and mentally. I truly appreciate Sakshi’s patience, detailed guidance and the way she explains and corrects every posture. Her teaching makes even challenging asanas feel achievable.\n\nWith every class, I feel more confident, stronger and more connected with myself. I now genuinely look forward to each session, knowing there’s always something new to learn and improve."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a444",
+      "sourceKey": "client-2026-10-06-7",
+      "__v": 0,
+      "author": "DRASHTI PRAJAPATI",
+      "city": "Noida",
+      "createdAt": "2026-10-11T09:16:54.480Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve been attending Sakshi’s yoga classes for the past six months, and every session has been a refreshing and relaxing experience. I feel calmer and more relaxed throughout the day, while also noticing a significant improvement in my flexibility.\n\nWith regular practice, I’ve also experienced positive changes in my overall well-being and menstrual cycle. Sakshi’s sessions have become an important part of my daily routine, helping me feel more balanced, relaxed and connected with myself.\n\nThank you, Sakshi, for your guidance and for making every class such a wonderful experience."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a445",
+      "sourceKey": "client-2026-10-06-8",
+      "__v": 0,
+      "author": "RATIKA GAUTAM",
+      "city": "Mumbai",
+      "createdAt": "2026-10-11T09:16:54.479Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve seen a noticeable improvement in my overall well-being since I started practising yoga and following the lifestyle guidance. The regular practice has helped me feel better, more balanced and more in tune with my body. I’m grateful for the positive changes I’ve experienced in just a few months."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a446",
+      "sourceKey": "client-2026-10-06-9",
+      "__v": 0,
+      "author": "SHIVANI LITHITKER",
+      "city": "Pune",
+      "createdAt": "2026-10-11T09:16:54.478Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve only been attending the classes for two days, but I’m already feeling a noticeable difference. I feel much better overall and have noticed a positive change in my mood. I’m genuinely glad I joined the classes and am looking forward to continuing my yoga journey."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a447",
+      "sourceKey": "client-2026-10-06-10",
+      "__v": 0,
+      "author": "GAURI",
+      "city": "Jammu",
+      "createdAt": "2026-10-11T09:16:54.477Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve only been attending Sakshi’s classes for a couple of days, but I’m already noticing a positive difference in how I feel. I’ve been in a much better mood and am genuinely glad I decided to start my yoga journey with her. The classes have already made me feel good, and I’m looking forward to continuing my practice."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a448",
+      "sourceKey": "client-2026-10-06-11",
+      "__v": 0,
+      "author": "SWATI RANA CHAUDHARY",
+      "city": "Agra",
+      "createdAt": "2026-10-11T09:16:54.476Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "When I attended my very first class, I couldn’t even hold a plank for 10 counts. Today, I was able to complete all three plank holds, and it felt like such a big achievement. Seeing this progress reminded me of how far I’ve come in my practice. Sakshi’s guidance and inspiring teaching have made such a difference in my journey."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a449",
+      "sourceKey": "client-2026-10-06-12",
+      "__v": 0,
+      "author": "SWATI SINHA",
+      "city": "Mangalore",
+      "createdAt": "2026-10-11T09:16:54.475Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve seen such a positive change in my practice. Earlier, I would have to stop after just a few counts, but now I’m able to complete the full count and hold through the drills. Being able to do 12–15 counts and sustain the holds feels like a big achievement for me. I’m feeling so happy and motivated to see how far I’ve come. Thank you, Sakshi, for your guidance and encouragement."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a44a",
+      "sourceKey": "client-2026-10-06-13",
+      "__v": 0,
+      "author": "AMITHAA",
+      "city": "Kolkata",
+      "createdAt": "2026-10-11T09:16:54.474Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "Starting my day with Sakshi’s yoga class feels truly amazing. I had really missed her sessions, and coming back to the practice reminded me how much I enjoy the positive energy and sense of well-being her classes bring. It feels wonderful to be back on the mat and begin my day with her guidance."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a44b",
+      "sourceKey": "client-2026-10-06-14",
+      "__v": 0,
+      "author": "BAKUL",
+      "city": "Darjeeling",
+      "createdAt": "2026-10-11T09:16:54.473Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I really appreciate the personal attention and guidance I receive through Sakshi’s yoga classes. The practice has helped me feel more positive about my wellness journey, and I value the way Sakshi takes the time to understand and guide me personally. I’m grateful to have her support as I continue working towards my health and fitness goals."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a44c",
+      "sourceKey": "client-2026-10-06-15",
+      "__v": 0,
+      "author": "RAKHI JAIN",
+      "city": "Chennai",
+      "createdAt": "2026-10-11T09:16:54.472Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "It’s been two months since I started my postnatal yoga journey with Sakshi, and I’ve already noticed a wonderful difference in my body. I feel more flexible, lighter and stronger with every session. Movements that initially felt difficult have become much more comfortable, and the progress has been truly encouraging.\n\nI’m so glad to have found such a dedicated and supportive yoga instructor, especially for online classes. I’m looking forward to continuing this journey, becoming stronger and more flexible, and working towards feeling my best again."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a44d",
+      "sourceKey": "client-2026-10-06-16",
+      "__v": 0,
+      "author": "THAMARAI",
+      "city": "Lucknow",
+      "createdAt": "2026-10-11T09:16:54.471Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "It’s been a month since I started yoga with Sakshi, and I’ve already seen a noticeable difference. With consistent yoga practice and mindful eating, I’ve lost 4 kg, but more importantly, I feel healthier, calmer and more positive.\n\nSakshi’s classes have made a meaningful difference to my routine and mindset. I’m truly grateful for her guidance, support and encouragement throughout this journey."
+    },
+    {
+      "_id": "6acb54061b7eb4b8d1b4a44e",
+      "sourceKey": "client-2026-10-06-17",
+      "__v": 0,
+      "author": "GAYATRI",
+      "city": "Munnar",
+      "createdAt": "2026-10-11T09:16:54.470Z",
+      "image": "",
+      "imagePublicId": "",
+      "removedAt": null,
+      "text": "I’ve been thoroughly enjoying Sakshi’s yoga classes. In just three weeks, I can already feel a noticeable difference in my body and flexibility. I especially appreciate the way each session is thoughtfully structured, making the practice both effective and enjoyable. It’s been a wonderful experience so far, and I’m excited to continue my journey."
+    },
+    {
+      "removedAt": null,
+      "_id": "69c3c645fd88287b4f45935c",
+      "text": "It's now more than two years I have been associated with you and it is always the best decision I made.",
+      "author": "sailaja shreedhar",
+      "city": "Ahmedabad",
+      "image": "/images/t6.jpg",
+      "imagePublicId": "",
+      "createdAt": "2026-03-25T11:25:57.487Z",
+      "__v": 0
+    },
+    {
+      "removedAt": null,
+      "_id": "69c3c645fd88287b4f459359",
+      "text": "It's been two days since I started attending. The classes are amazing. Sakshi is very patient and pays attention to all the participants. Also, it is nice to learn from someone who is so fit and flexible. That's extra motivation.",
+      "author": "monika",
+      "city": "Bengaluru",
+      "image": "/images/t3.avif",
+      "imagePublicId": "",
+      "createdAt": "2026-03-25T11:25:57.487Z",
+      "__v": 0
+    },
+    {
+      "removedAt": null,
+      "_id": "69c3c645fd88287b4f45935b",
+      "text": "Thank you so much Sakshi Looking forward to finally achieving the fit body and happiness mind.",
+      "author": "Rucha Dwivedi",
+      "city": "Jaipur",
+      "image": "/images/t5.jpg",
+      "imagePublicId": "",
+      "createdAt": "2026-03-25T11:25:57.487Z",
+      "__v": 0
+    },
+    {
+      "removedAt": null,
+      "_id": "69c3c645fd88287b4f45935a",
+      "text": "I'm really happy after joining it and the time is really suitable for me. Thank you Sakshi, you are an amazing yoga instructor.",
+      "author": "ritika chawda",
+      "city": "Pune",
+      "image": "/images/t4.jpg",
+      "imagePublicId": "",
+      "createdAt": "2026-03-25T11:25:57.487Z",
+      "__v": 0
+    },
+    {
+      "removedAt": null,
+      "_id": "69c3c645fd88287b4f459358",
+      "text": "I like the way she clear all doubt and also she takes care of each student if they have any problem, she is best thank you sakshi mam",
+      "author": "Anusha",
+      "city": "Mumbai",
+      "image": "/images/t2.avif",
+      "imagePublicId": "",
+      "createdAt": "2026-03-25T11:25:57.486Z",
+      "__v": 0
+    },
+    {
+      "removedAt": null,
+      "_id": "69c3c645fd88287b4f459357",
+      "text": "Session is nice, feel like taking good decision to switch gym to yoga thanks Sakshi ma'ma",
+      "author": "ruma mondal",
+      "city": "Delhi",
+      "image": "/images/t1.jpg",
+      "imagePublicId": "",
+      "createdAt": "2026-03-25T11:25:57.485Z",
+      "__v": 0
+    }
+  ],
+  "faqs": [
+    {
+      "_id": "69c4d28ab1e0071438fd43d0",
+      "question": "What is yoga, and why should I practice it?",
+      "answer": "Yoga is a holistic mind-body practice that harmonizes movement, breath, and awareness. Through postures (asanas), breathing techniques (pranayama), and meditation, yoga helps you build strength, flexibility, and inner calm.\n\nAt Yog Sakshi Studio, we believe yoga is for everyone — whether your goal is stress relief, hormonal balance, weight loss, or mental clarity. Regular practice helps reduce anxiety, improve sleep, boost immunity, and create a deeper connection between your body and mind.",
+      "order": 1,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.840Z",
+      "updatedAt": "2026-03-26T06:30:34.840Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d1",
+      "question": "I’m a beginner. Where should I start?",
+      "answer": "If you’re new to yoga, start with our Beginner Yoga Batch. You’ll learn correct posture alignment, breathing patterns, and foundational techniques to build a safe, strong practice. Each session includes modifications, so you can move at your own pace without pressure.\n\n(Keyword: beginner yoga classes online)",
+      "order": 2,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.844Z",
+      "updatedAt": "2026-03-26T06:30:34.844Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d2",
+      "question": "What type of yoga classes do you offer?",
+      "answer": "We offer online yoga classes and therapy-based sessions for all levels and goals, including:\n\n• Yoga for stress management and relaxation\n• Face Yoga\n• Yoga for hormonal balance, PCOD, and thyroid\n• Prenatal & postnatal yoga for mothers\n• Weight management & strength building flows\n• Women’s wellness sessions focusing on emotional and physical balance\n\nEach class is guided live with personalized attention, rooted in traditional yoga and adapted for modern lifestyles.\n\n(Keyword: yoga therapy online, yoga for PCOD, yoga for women’s health)",
+      "order": 3,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.844Z",
+      "updatedAt": "2026-03-26T06:30:34.844Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d3",
+      "question": "Do I need any special equipment to practice yoga?",
+      "answer": "Not really! You only need:\n\n• A yoga mat for grip and comfort\n• Comfortable, stretchable clothing\n\nOptional: blocks, straps, or bolsters — useful for deeper stretches or therapeutic sessions. You can easily practice at home with minimal setup.",
+      "order": 4,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.844Z",
+      "updatedAt": "2026-03-26T06:30:34.844Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d4",
+      "question": "Do I need to be flexible to start yoga?",
+      "answer": "No, flexibility is not a requirement — it’s a result of consistent practice.\n\nAt Yog Sakshi Studio, we focus on mindful movement and body awareness. Over time, your flexibility, balance, and mobility will naturally improve.\n\n(Keyword: yoga for stiff body beginners)",
+      "order": 5,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.844Z",
+      "updatedAt": "2026-03-26T06:30:34.844Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d5",
+      "question": "How often should I practice yoga?",
+      "answer": "For visible and lasting results, aim for 3 sessions per week.\n\nEven short, consistent practice brings transformation — in your energy, sleep, posture, and peace of mind.\n\nRemember, yoga isn’t about perfection; it’s about consistency and awareness.",
+      "order": 6,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.844Z",
+      "updatedAt": "2026-03-26T06:30:34.844Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d6",
+      "question": "Are your classes suitable for beginners?",
+      "answer": "Absolutely! All classes are beginner-friendly and include detailed guidance, posture modifications, and breath cues.\n\nYou’ll receive personal attention even in group sessions so you can grow safely and confidently.",
+      "order": 7,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.844Z",
+      "updatedAt": "2026-03-26T06:30:34.844Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d7",
+      "question": "What do I need to start an online yoga class?",
+      "answer": "All you need is:\n\n• A quiet corner at home\n• A stable internet connection\n• A yoga mat and comfortable clothes\n\nThat’s it! You’ll receive the Zoom or class link before each session. Try joining 5 minutes early to settle in.\n\n(Keyword: online yoga classes India)",
+      "order": 8,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.844Z",
+      "updatedAt": "2026-03-26T06:30:34.844Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d8",
+      "question": "I have a medical condition. Can I still join?",
+      "answer": "Yes, you can.\n\nPlease inform us before joining, and we’ll recommend a yoga therapy session suited to your needs. Many of our clients practice yoga safely with conditions like PCOD, back pain, thyroid issues, or stress disorders. Every session is designed for your safety and gradual progress.\n\n(Keyword: yoga therapy for PCOD, yoga for thyroid, yoga for back pain)",
+      "order": 9,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.845Z",
+      "updatedAt": "2026-03-26T06:30:34.845Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43d9",
+      "question": "What should I keep in mind before joining an online class?",
+      "answer": "• Avoid heavy meals 3 hours before class.\n• Keep a bottle of water nearby.\n• Use a camera angle where your full mat is visible (if possible).\n• Keep your phone on silent mode to enjoy an uninterrupted, mindful session.",
+      "order": 10,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.845Z",
+      "updatedAt": "2026-03-26T06:30:34.845Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43da",
+      "question": "Can I join even if I’ve never done yoga before?",
+      "answer": "Yes, absolutely!\n\nOur classes are designed for complete beginners and guided step-by-step. You’ll receive all the support you need to build confidence and ease into the practice.",
+      "order": 11,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.845Z",
+      "updatedAt": "2026-03-26T06:30:34.845Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43db",
+      "question": "Do you offer private or personalized yoga sessions?",
+      "answer": "Yes. We offer 1-on-1 private yoga therapy sessions personalized to your body type, goals, and health concerns.\n\nThese sessions are perfect for:\n\n• Specific health goals (hormonal health, stress, injury recovery)\n• Personalized schedules\n• Privacy and focused attention\n\n(Keyword: personal yoga trainer online)",
+      "order": 12,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.845Z",
+      "updatedAt": "2026-03-26T06:30:34.845Z"
+    },
+    {
+      "_id": "69c4d28ab1e0071438fd43dc",
+      "question": "Can yoga help with stress, sleep, or emotional imbalance?",
+      "answer": "Definitely. Yoga combines breathwork and mindfulness to calm the nervous system and support hormonal balance.\n\nMany of our clients experience better sleep, reduced anxiety, and improved focus within just a few weeks of consistent practice.\n\nOur Stress Relief Yoga sessions are thoughtfully designed to help you unwind, reset mentally, and restore emotional balance.\n\n(Keywords: yoga for stress relief, yoga for better sleep)",
+      "order": 13,
+      "__v": 0,
+      "createdAt": "2026-03-26T06:30:34.845Z",
+      "updatedAt": "2026-03-26T06:30:34.845Z"
+    }
+  ],
+  "blog": [
+    {
+      "_id": "69fd923440bb39d9a0f22c38",
+      "title": "Inner Peace Through Yoga",
+      "author": "Sakshi Dubey",
+      "category": "Meditation",
+      "excerpt": "Experience the power of yoga and meditation to bring balance, inner peace, and wellness into your daily life. Reconnect your mind, body, and soul through mindful practice.",
+      "content": "Yoga is more than just physical movement — it is a journey toward inner peace, balance, and self-discovery. Through mindful breathing, meditation, and gentle postures, yoga helps calm the mind, strengthen the body, and restore emotional well-being.\r\n\r\nIn today’s fast-paced world, taking time to reconnect with yourself is essential. A regular yoga practice can reduce stress, improve flexibility, increase focus, and promote a healthier lifestyle. Whether you are a beginner or an experienced practitioner, yoga creates space for relaxation, healing, and personal growth.\r\n\r\nMeditation plays an important role in achieving mental clarity and emotional balance. By practicing mindfulness and controlled breathing, you can develop a deeper sense of awareness and positivity in everyday life.\r\n\r\nEmbrace the transformative power of yoga and begin your journey toward harmony of mind, body, and soul. Let every breath guide you toward peace, strength, and wellness.",
+      "image": "https://res.cloudinary.com/drizf8zcc/image/upload/v1790941025/ashtanga/blog/o3gwc1vokx5zpcrkhcbn.webp",
+      "imagePublicId": "ashtanga/blog/o3gwc1vokx5zpcrkhcbn",
+      "createdAt": "2026-05-08T07:35:16.241Z",
+      "updatedAt": "2026-10-02T11:37:05.871Z",
+      "__v": 0
+    }
+  ],
+  "instagram": [
+    {
+      "_id": "18135060913781646",
+      "url": "https://www.instagram.com/p/DfetP2RiHlI/",
+      "image": "https://behold.pictures/eyJ1IjoiN2R5S05DUjd6TFhUTDdoWVZKb3FFSW5IZVduMSIsImYiOiJFWGZRYTdkTGJCMWJ4Qk16VkNFSCIsInAiOiIxODEzNTA2MDkxMzc4MTY0NiIsImgiOiJmbmJ5NnAifQ.jpg?class=originalMedium",
+      "alt": "Festive Feels ✨",
+      "order": 0
+    },
+    {
+      "_id": "18089103707702898",
+      "url": "https://www.instagram.com/p/DfZiD_niOVT/",
+      "image": "https://behold.pictures/eyJ1IjoiN2R5S05DUjd6TFhUTDdoWVZKb3FFSW5IZVduMSIsImYiOiJFWGZRYTdkTGJCMWJ4Qk16VkNFSCIsInAiOiIxODA4OTEwMzcwNzcwMjg5OCIsImgiOiJ5bHlkNTgifQ.jpg?class=originalMedium",
+      "alt": "This Dhanteras, gift something gold can’t buy. 🪔\n\nHealth is the real wealth, and it’s the one gift that keeps giving all year.\n\nGive your parents, your partner, your sibling or yo",
+      "order": 1
+    },
+    {
+      "_id": "18154278403539326",
+      "url": "https://www.instagram.com/p/DfR3jQkI3eD/",
+      "image": "https://behold.pictures/eyJ1IjoiN2R5S05DUjd6TFhUTDdoWVZKb3FFSW5IZVduMSIsImYiOiJFWGZRYTdkTGJCMWJ4Qk16VkNFSCIsInAiOiIxODE1NDI3ODQwMzUzOTMyNiIsImgiOiIxOThoa3FjIn0.jpg?class=originalMedium",
+      "alt": "Your body has been asking for this. 🤎\n\nAbhyanga, the daily self-massage with warm oil, is one of the oldest rituals in Ayurveda. The Ashtanga Hridayam says it eases exhaustion, ca",
+      "order": 2
+    },
+    {
+      "_id": "18105371957200711",
+      "url": "https://www.instagram.com/p/DevBqDGiFAC/",
+      "image": "https://behold.pictures/eyJ1IjoiN2R5S05DUjd6TFhUTDdoWVZKb3FFSW5IZVduMSIsImYiOiJFWGZRYTdkTGJCMWJ4Qk16VkNFSCIsInAiOiIxODEwNTM3MTk1NzIwMDcxMSIsImgiOiJkajY0MnkifQ.jpg?class=originalMedium",
+      "alt": "Yoga isn’t about touching your toes. It’s about better posture, calmer breathing, supple joints and a mind that can finally slow down.\n\nYou don’t need hours. Even 10 minutes counts",
+      "order": 3
+    },
+    {
+      "_id": "18567821278073079",
+      "url": "https://www.instagram.com/p/DeXCuvlT7Lk/",
+      "image": "https://behold.pictures/eyJ1IjoiN2R5S05DUjd6TFhUTDdoWVZKb3FFSW5IZVduMSIsImYiOiJFWGZRYTdkTGJCMWJ4Qk16VkNFSCIsInAiOiIxODU2NzgyMTI3ODA3MzA3OSIsImgiOiJ0bGV3dmwifQ.jpg?class=originalMedium",
+      "alt": "Want to take your health a step further- My online yoga classes are open for new joinings right now🌟\n\nLive on Zoom · Mon–Fri · Small batches · Personal attention · Live posture co",
+      "order": 4
+    },
+    {
+      "_id": "18438123958180822",
+      "url": "https://www.instagram.com/p/DedF2UVkyI-/",
+      "image": "https://behold.pictures/eyJ1IjoiN2R5S05DUjd6TFhUTDdoWVZKb3FFSW5IZVduMSIsImYiOiJFWGZRYTdkTGJCMWJ4Qk16VkNFSCIsInAiOiIxODQzODEyMzk1ODE4MDgyMiIsImgiOiIxN2Z2Y3huIn0.jpg?class=originalMedium",
+      "alt": "Got the guide? 🌿 Comment PLAN and I’ll send you my Ayurvedic food pairing guide!\n\nHealthy foods don’t always make the best combinations. Ayurveda refers to certain incompatible fo",
+      "order": 5
+    }
+  ],
+  "schedule": {
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "batches": [
+      { "time": "6:00 AM", "info": "Certified Yoga Instructor", "slot": "6:00 - 7:00 AM" },
+      { "time": "7:00 AM", "info": "Certified Yoga Instructor", "slot": "7:00 - 8:00 AM" },
+      { "time": "8:30 AM", "info": "Sakshi (Holistic Wellness Coach)", "slot": "8:30 - 9:30 AM" },
+      { "time": "6:30 PM", "info": "Sakshi (Holistic Wellness Coach)", "slot": "6:30 - 7:30 PM" }
+    ]
+  },
+  "pricing": [
+    { "title": "1 Month Plan", "now": "₹3,999", "highlight": false },
+    { "title": "3 Month Plan", "now": "₹9,999", "highlight": false },
+    { "title": "6 Month Plan", "now": "₹17,999", "highlight": true }
+  ],
+  "siteContent": {
+    "pricing": {
+      "bestValueLabel": "Best Value",
+      "plans": [
+        { "planId": "1-month", "title": "1 Month Plan", "months": 1, "amountPaise": 399900, "highlight": false, "now": "₹3,999" },
+        { "planId": "3-month", "title": "3 Month Plan", "months": 3, "amountPaise": 999900, "highlight": false, "now": "₹9,999" },
+        { "planId": "6-month", "title": "6 Month Plan", "months": 6, "amountPaise": 1799900, "highlight": true, "now": "₹17,999" }
+      ],
+      "bonuses": {
+        "items": ["Complimentary Diet Plan", "Flexible Time Slot Option", "Ongoing guidance and doubt support"],
+        "planIds": ["3-month", "6-month"],
+        "cardLine": "Diet plan + flexible slots",
+        "heroFact": "Diet plan on 3 and 6 month plans"
+      }
+    },
+    "pages": {
+      "home": { "images": {}, "galleries": {}, "text": {} },
+      "about": { "images": {}, "galleries": {}, "text": {} },
+      "classes": { "images": {}, "galleries": {}, "text": {} },
+      "checkout": { "images": {}, "galleries": {}, "text": {} },
+      "contact": { "images": {}, "galleries": {}, "text": {} },
+      "faq": { "images": {}, "galleries": {}, "text": {} },
+      "blog": { "images": {}, "galleries": {}, "text": {} },
+      "terms": { "images": {}, "galleries": {}, "text": {} }
+    },
+    "site": {
+      "images": {},
+      "galleries": {},
+      "text": {},
+      "contact": {
+        "phone": "+917893751525",
+        "email": "yogsakshi26@gmail.com",
+        "socials": {
+          "instagram": "https://www.instagram.com/yog_sakshi/",
+          "facebook": "https://www.facebook.com/Yogwithsakshi/",
+          "youtube": "https://www.youtube.com/@yogsakshi",
+          "linkedin": "https://www.linkedin.com/company/fitnesswavestudio/"
+        }
+      }
+    },
+    "heroes": {
+      "homeHero": { "image": "/images/yoga-hero-white.png", "alt": "Yoga pose", "custom": false },
+      "checkoutHero": { "image": "/images/book.png", "alt": "Yoga class booking", "custom": false },
+      "classesSlides": [
+        { "image": "/images/classes/hero/slide_1_meditation.webp", "alt": "Sakshi seated in meditation outdoors", "custom": false },
+        { "image": "/images/classes/hero/slide_2_camel.webp", "alt": "Sakshi practising camel pose outdoors", "custom": false },
+        { "image": "/images/classes/hero/slide_3_alignment.webp", "alt": "Sakshi practising a standing side stretch outdoors", "custom": false },
+        { "image": "/images/classes/hero/slide_4_balance.webp", "alt": "Sakshi practising an arm balance outdoors", "custom": false },
+        { "image": "/images/classes/hero/slide_5_flexibility.webp", "alt": "Sakshi practising a supported inversion outdoors", "custom": false }
+      ]
+    }
+  },
+  "popupBanner": {
+    "enabled": false,
+    "showWith": "always",
+    "desktopImage": "",
+    "mobileImage": "",
+    "altText": "",
+    "linkUrl": "/checkout#your-details",
+    "buttonText": "Book your class",
+    "updatedAt": "2026-11-03T13:16:44.712Z"
+  }
+}

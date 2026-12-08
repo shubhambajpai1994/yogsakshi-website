@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="256x256" href="%BASE_URL%favicon-yogsakshi-light.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="%BASE_URL%favicon-yogsakshi-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="%BASE_URL%favicon-yogsakshi.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon-yogsakshi.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Group Yoga Classes Live on Zoom | Yog Sakshi</title>
+    <meta
+      name="description"
+      content="Live online group yoga with Sakshi Dubey, a certified trainer with 14+ years of experience. Small batches, posture corrections, morning and evening slots."
+    />
+    <!-- SEO_HEAD: canonical / og / twitter / robots tags are written per route at build time (client/vite/staticSite.ts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <!-- Optional inline site-content payload (left empty on static hosting: content is fetched from the backend). -->
+    <script id="site-content" type="application/json"></script>
+    <!-- Runtime config (backend URL). Not bundled: edit client/public/config.js on GitHub to connect the backend. -->
+    <script src="%BASE_URL%config.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

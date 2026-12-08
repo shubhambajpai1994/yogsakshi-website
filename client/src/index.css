@@ -1,0 +1,74 @@
+/*
+ * Global styles — Tailwind CSS v4.1.18, same as the live site (https://yogsakshi.com).
+ * The @theme block and the unlayered rules below are copied from the live CSS bundle
+ * (/assets/index-*.css). Do NOT add a `font-lato` utility: the live markup uses `font-lato`
+ * ~108x but it has no CSS rule, so that text renders in the default --font-sans stack.
+ * The real Lato utility is `font-family-lato`.
+ * OWNER: Team Lead (theme) / Public-frontend dev (additional global rules at the bottom).
+ */
+@import "tailwindcss";
+
+@theme {
+  --font-family-edensor: "Edensor", serif;
+  --font-family-lato: "Lato", sans-serif;
+  --animate-float-slow: float-slow 4s ease-in-out infinite;
+  --animate-float-delayed: float-delayed 4s ease-in-out infinite;
+  --animate-fade-in-up: fade-in-up 1.5s cubic-bezier(.16, 1, .3, 1) both;
+  --animate-scale-in: scale-in 1.5s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+/*
+ * Named colour tokens for convenience in NEW code (admin stubs etc.).
+ * Public pages should copy the live arbitrary-value classes (e.g. bg-[#3E4939]) verbatim.
+ * `inline` keeps the hex values inline so nothing changes in the live-parity markup.
+ */
+@theme inline {
+  --color-olive: #3E4939;
+  --color-olive-hover: #536149;
+  --color-cream: #F5F3EE;
+  --color-cream-alt: #F6F4EF;
+  --color-beige: #E8E4DC;
+  --color-body: #5A6655;
+  --color-gold: #B8A47E;
+  --color-gold-light: #D4C5A0;
+  --color-gold-muted: #AEA17E;
+  --color-sage: #7A8B6E;
+  --color-warmgrey: #D5D0C8;
+}
+
+/* ---- verbatim unlayered rules from the live CSS ---- */
+body {
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+}
+
+@font-face {
+  font-family: Edensor;
+  src: url(/Edensor-FREE.otf) format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@keyframes float-slow { 0%, to { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes float-delayed { 0%, to { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes fade-in-up { 0% { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in-left { 0% { opacity: 0; transform: translate(-50px); } to { opacity: 1; transform: translate(0); } }
+@keyframes fade-in-right { 0% { opacity: 0; transform: translate(50px); } to { opacity: 1; transform: translate(0); } }
+@keyframes scale-in { 0% { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+
+.delay-100 { animation-delay: .1s; }
+.delay-200 { animation-delay: .2s; }
+.delay-300 { animation-delay: .3s; }
+.delay-400 { animation-delay: .4s; }
+.delay-500 { animation-delay: .5s; }
+.delay-600 { animation-delay: .6s; }
+.delay-700 { animation-delay: .7s; }
+.delay-800 { animation-delay: .8s; }
+.delay-1000 { animation-delay: 1s; }
+.delay-1200 { animation-delay: 1.2s; }
+
+/* Admin theme variables (admin CMS; dark default) — verbatim from live */
+:root, :root[data-admin-theme=dark] { --admin-bg:#14161a; --admin-surface:#1a1d23; --admin-raised:#22262e; --admin-hover:#1f2937; --admin-fg:#fff; --admin-text:#e5e7eb; --admin-body:#d1d5db; --admin-muted:#9ca3af; --admin-subtle:#6b7280; --admin-faint:#4b5563; --admin-line:#374151; --admin-line-strong:#4b5563; --admin-control:#374151; --admin-accent:#34d399; --admin-accent-soft:#6ee7b7; --admin-accent-softer:#a7f3d0; --admin-brand-from:#34d399; --admin-brand-to:#5eead4; --admin-danger:#fca5a5; --admin-danger-strong:#fecaca; --admin-warning:#fde68a; --admin-warning-strong:#fef3c7; --admin-info:#7dd3fc; }
+:root[data-admin-theme=dark] { color-scheme: dark; }
+:root[data-admin-theme=light] { color-scheme: light; --admin-bg:#f3f4f6; --admin-surface:#fff; --admin-raised:#f3f5f7; --admin-hover:#e5e7eb; --admin-fg:#111827; --admin-text:#1f2937; --admin-body:#374151; --admin-muted:#4b5563; --admin-subtle:#6b7280; --admin-faint:#9ca3af; --admin-line:#d1d5db; --admin-line-strong:#9ca3af; --admin-control:#d1d5db; --admin-accent:#047857; --admin-accent-soft:#065f46; --admin-accent-softer:#064e3b; --admin-brand-from:#047857; --admin-brand-to:#0f766e; --admin-danger:#b91c1c; --admin-danger-strong:#991b1b; --admin-warning:#92400e; --admin-warning-strong:#78350f; --admin-info:#0369a1; }

@@ -1,0 +1,17 @@
+{
+  "name": "yogsakshi-backend-gas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yog Sakshi Studio backend: Google Apps Script web app bound to the owner's Google Sheet (Sheets as DB). Node harness, tests and local dev server.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/unit.test.mjs test/payments.test.mjs test/admin.test.mjs test/sheets.test.mjs",
+    "test:stress": "node build.mjs && node --test test/stress.test.mjs",
+    "dev": "node dev/server.mjs"
+  },
+  "releaseDate": "2026-12-08"
+}
