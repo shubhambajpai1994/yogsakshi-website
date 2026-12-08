@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 import { SITE_ORIGIN } from '../shared/seo';
 import { liveAssetFallback } from './vite/liveAssetFallback';
 import { mockApi } from './vite/mockApi';
+import { portalStatic } from './vite/portal';
 import { staticSite } from './vite/staticSite';
 
 /**
@@ -57,7 +58,11 @@ function siteUrl(): string {
 }
 
 const API_TARGET = process.env.VITE_API_PROXY_TARGET ?? 'http://localhost:5000';
-const apiProxy = { '/exec': { target: API_TARGET, changeOrigin: true } };
+const apiProxy = {
+  '/exec': { target: API_TARGET, changeOrigin: true },
+  // dev only: mock studio portal API of backend-gas/dev/server.mjs (PORTAL_DEV_API_URL, see vite/portal.ts)
+  '/__portal': { target: API_TARGET, changeOrigin: true },
+};
 
 export default defineConfig(({ command }) => {
   // Dev server talks to "/exec" (mock or proxy) unless VITE_API_URL points elsewhere.
@@ -69,6 +74,8 @@ export default defineConfig(({ command }) => {
       react(),
       tailwindcss(),
       liveAssetFallback({ publicDir: r('./public') }),
+      // Studio team portal at <base>portal/ (portal-upstream/ + portal-addon/, see vite/portal.ts); not in the demo build.
+      portalStatic({ emit: !DEMO }),
       // Frontend-only mode: answer /exec from research/seed-data.json with the Apps Script envelope protocol.
       ...(MOCK_API ? [mockApi({ seedFile: r('../research/seed-data.json') })] : []),
       staticSite({ siteUrl: siteUrl(), seedFile: r('../research/seed-data.json'), prerender: !DEMO }),

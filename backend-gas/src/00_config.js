@@ -34,6 +34,13 @@ const CONTENT_TTL_S_ = 600; // public content cache: 10 min (hand edits show up 
 const TOKEN_TTL_S_ = 21600; // 6 h (CacheService maximum)
 const LOGIN_MAX_FAILS_ = 10;
 const LOGIN_WINDOW_S_ = 900; // 15 min
+/* Single sign-on from the studio team portal (POST /auth/portal). */
+const DEFAULT_PORTAL_API_URL_ =
+  'https://script.google.com/macros/s/AKfycbytLaUKic1JRqs4Sw4R8Vd6ciq8iYwNNy5yxVjlPpHD4snP9gWZKug4K7XzjSt756p4/exec'; // portal config.js
+const PORTAL_SSO_CACHE_S_ = 300; // a checked portal token is trusted for 5 min (no second call to the portal)
+const PORTAL_MAX_FAILS_ = 10; // per portal token per 15 min
+const PORTAL_MAX_FAILS_GLOBAL_ = 60; // all portal tokens together per 15 min
+const PORTAL_TIMEOUT_NOTE_ = 'Could not reach the studio portal. Please try again in a minute.';
 const ENQUIRY_MAX_PER_CONTACT_ = 5; // per 10 min per phone/email
 const ENQUIRY_MAX_GLOBAL_ = 120; // per 10 min, whole site
 const ENQUIRY_WINDOW_S_ = 600;

@@ -61,6 +61,12 @@ then issues a random token (`Utilities.getUuid()` ×2) stored in CacheService wi
 `LoginResponse {token, expiresAt, admin:{email}}`. Every admin route requires `token`. Failed logins: rate limit
 (CacheService counter) 10 per 15 min per email → 429. `POST /auth/logout` deletes the token.
 
+`POST /auth/portal {portalToken}` (single sign-on from the studio portal, where the website admin now lives): asks the
+portal's Apps Script (optional Script Property `PORTAL_API_URL`, default = the URL in the portal's `config.js`) with
+`UrlFetchApp` `{fn:'apiInit', args:[portalToken]}`; portal role `Admin` → the same session as `/auth/login`. 401 ended
+portal session, 403 other role, 502 portal unreachable / unexpected reply, 429 after 10 failures per token (60 overall)
+per 15 min; a checked token is cached 5 min. Details: `docs/portal-integration.md` §3.
+
 ## 4. Payments (Razorpay via UrlFetchApp)
 
 Script Properties: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`. Mode:

@@ -33,6 +33,7 @@ const AdminPopupBanner = lazy(() => import('@/pages/admin/AdminPopupBanner'));
 const AdminEnquiries = lazy(() => import('@/pages/admin/AdminEnquiries'));
 const AdminGuide = lazy(() => import('@/pages/admin/AdminGuide'));
 const AdminBookings = lazy(() => import('@/pages/admin/AdminBookings'));
+const AdminLeads = lazy(() => import('@/pages/admin/AdminLeads'));
 
 export default function App() {
   return (
@@ -70,6 +71,7 @@ export default function App() {
           <Route path="popup-banner" element={<AdminPopupBanner />} />
           <Route path="enquiries" element={<AdminEnquiries />} />
           <Route path="bookings" element={<AdminBookings />} />
+          <Route path="leads" element={<AdminLeads />} />
           <Route path="guide" element={<AdminGuide />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>

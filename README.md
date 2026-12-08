@@ -3,8 +3,9 @@
 A pixel-identical React + TypeScript rebuild of https://yogsakshi.com (React 19.2.3 · React Router 7.12 ·
 Tailwind CSS 4.1.18 · Vite/Rolldown · Framer Motion · Lucide icons).
 
-- **Website + admin portal** (`client/`): a static site hosted free on **GitHub Pages**
-  (`https://<your-github-name>.github.io/yogsakshi-website/`, admin at `…/yogsakshi-website/admin`).
+- **Website + admin** (`client/`): a static site hosted free on **GitHub Pages**
+  (`https://<your-github-name>.github.io/yogsakshi-website/`). The admin is the **studio portal** at
+  `…/yogsakshi-website/portal/` (`…/admin` takes you there): your team portal with a **Website** group for the website screens.
 - **Backend** (`backend-gas/`): a **Google Apps Script** web app attached to the Google Sheet
   "Yog Sakshi Website". The Sheet is the database (bookings, enquiries, testimonials, FAQs, blog, prices…).
   Setup steps for the Sheet are in `backend-gas/README.md`.
@@ -36,7 +37,9 @@ booking form shows "Online booking is temporarily unavailable. Please message us
    ```
 
 3. Click **Commit changes…** → **Commit changes**. The site redeploys automatically (~2 minutes).
-   Open `/admin` and sign in with the `ADMIN_EMAIL` / `ADMIN_PASSWORD` you set in Script Properties.
+   Open `/portal` (or `/admin`), sign in with your studio email and PIN, and open the **Website** group: the website
+   screens sign in by themselves. (If one asks for an email and password, use the `ADMIN_EMAIL` / `ADMIN_PASSWORD` you set
+   in Script Properties.)
 
 If you create a **new** Apps Script deployment later, its URL changes: paste the new one the same way.
 ("Manage deployments → Edit → New version" keeps the same URL.)
@@ -67,6 +70,30 @@ moves; coupon `TEST10` = 10% off). To try your real Google Sheet locally:
 | `npm run build` | Build for a custom domain (base `/`) → `client/dist` |
 | `npm run build:demo` | Static preview build (`client/dist-demo`, used for the Claude preview link) |
 | `npm run fetch-assets` | Re-download images/fonts from yogsakshi.com into `client/public` |
+| `npm run sync-portal` | Pull the latest studio portal into `client/portal-upstream/` (unchanged) and check the website add-on still fits. `-- --check` only compares |
+
+## One admin: the studio portal
+
+The team portal (members, renewals, classes, leave, finance…, https://github.com/queriesyogsakshi-oss/yogsakshi-portal)
+is published with the website at `…/yogsakshi-website/portal/`, and the **website admin lives inside it**:
+
+- Sign in once, to the portal, with your studio **email + PIN**. The menu has a **Website** group (portal role **Admin**
+  only): Dashboard, Bookings, Leads, Enquiries, Testimonials, Class schedule, Pricing & offers, Coupons, Pages, FAQs, Blog,
+  Popup banner, Help & guide. These screens sign you in automatically (single sign-on with your portal sign-in).
+- Trainers and the Renewals role see exactly the same portal as before; nothing changed for them.
+- Old admin links (`…/admin`, `…/admin/pages/about`…) open the matching portal tab. `…/admin?standalone=1` still opens the
+  website admin on its own (email + password) in case the portal is ever unavailable.
+- Signing out of the portal also signs you out of the website screens.
+- The portal still talks to its own Apps Script (its `config.js`); its data and behaviour are exactly the same. The original
+  portal address keeps working too (without the Website group).
+
+**After updating to this version**: paste the new `backend-gas/dist/Code.gs` into Apps Script and publish it with
+**Manage deployments → Edit → New version** (adds the portal sign-in). Nothing else is needed while the portal keeps its
+address; if the portal's Apps Script ever gets a new URL, set the Script Property `PORTAL_API_URL` (see `backend-gas/SETUP.md`).
+
+**Updating the portal**: after the portal repository changes, run `npm run sync-portal` (pulls the latest files byte for byte
+into `client/portal-upstream/` and checks that the Website add-on still fits; it stops with an error if not), then commit and
+push. Never edit files in `client/portal-upstream/` by hand. Details: `docs/portal-integration.md`.
 
 ## Later: your own domain (yogsakshi.com)
 
@@ -87,6 +114,7 @@ moves; coupon `TEST10` = 10% off). To try your real Google Sheet locally:
 
 ## Docs
 
+- `docs/portal-integration.md` — the studio portal as the admin home: Website tabs, single sign-on, the add-on patch
 - `docs/backend-gas.md` — FINAL backend architecture (Apps Script + Sheets), transport contract, resilience
 - `docs/architecture.md` — API contract (paths, shapes, rules), payment flow, file ownership
 - `docs/research.md`, `docs/design-spec.md` + `docs/_spec/*` — what the live site contains / exact design spec

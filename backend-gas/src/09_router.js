@@ -88,6 +88,7 @@ const ROUTES_ = [
   ['POST', '/content-history/:id/restore', hRestoreHistory_],
 
   ['POST', '/auth/login', hLogin_],
+  ['POST', '/auth/portal', hPortalLogin_],
   ['POST', '/auth/logout', hLogout_],
   ['GET', '/auth/me', hMe_],
   ['GET', '/admin/summary', hAdminSummary_],

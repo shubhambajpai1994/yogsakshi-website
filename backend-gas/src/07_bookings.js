@@ -55,7 +55,7 @@ function parseBookingFilters_(q) {
   if (from && !parseDay_(from)) issue_(issues, 'from', '"From" must be a date (YYYY-MM-DD).');
   if (to && !parseDay_(to)) issue_(issues, 'to', '"To" must be a date (YYYY-MM-DD).');
   const plan = qStr_(q, 'plan', 20);
-  if (plan && plan !== 'agreed' && PLAN_IDS_.indexOf(plan) < 0) issue_(issues, 'plan', 'Unknown plan filter.');
+  if (plan && plan !== 'agreed' && plan !== 'demo' && PLAN_IDS_.indexOf(plan) < 0) issue_(issues, 'plan', 'Unknown plan filter.');
   finish_(issues);
   return {
     fromMs: from ? istDayStartMs_(from) : null,

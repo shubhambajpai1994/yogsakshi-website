@@ -98,6 +98,11 @@ function hLogin_(req) {
   } catch (e) {
     /* ignore */
   }
+  return { status: 200, data: issueSession_(cfg, null) };
+}
+
+/** New admin session (same token, TTL and credential-version rules for every way of signing in). */
+function issueSession_(cfg, name) {
   const token = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
   const now = Date.now();
   const expiresAt = new Date(now + TOKEN_TTL_S_ * 1000).toISOString();
@@ -109,7 +114,109 @@ function hLogin_(req) {
   } catch (e) {
     /* ignore */
   }
-  return { status: 200, data: { token: token, expiresAt: expiresAt, admin: adminUser_(cfg.email, lastLoginAt) } };
+  const admin = adminUser_(cfg.email, lastLoginAt);
+  if (name) admin.name = name;
+  return { token: token, expiresAt: expiresAt, admin: admin };
+}
+
+/* ---------------------------------------------------------------------------
+ * POST /auth/portal {portalToken} — single sign-on from the studio team portal.
+ * The portal's own Apps Script (Script Property PORTAL_API_URL, default = the URL in
+ * the portal's config.js) is asked who the token belongs to ({fn:'apiInit', args:[token]}).
+ * Only the portal role "Admin" gets a website admin session. 403 for other roles, 401 for an
+ * ended portal session, 502 when the portal can't be reached, 429 after too many failures.
+ * ------------------------------------------------------------------------- */
+function portalApiUrl_() {
+  const v = prop_('PORTAL_API_URL');
+  if (!v) return DEFAULT_PORTAL_API_URL_;
+  if (/^https:\/\/[^\s]+$/i.test(v) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v) && /^true$/i.test(prop_('DEV_ALLOW_HTTP_LOCALHOST'))) return v;
+  throw httpError_(503, 'PORTAL_API_URL in Script Properties must be the portal web app address (https://…/exec).', 'SETUP_REQUIRED');
+}
+
+/** Asks the portal backend. Returns {role, name} or throws an HttpError. */
+function portalWhoIs_(portalToken) {
+  let resp;
+  try {
+    resp = UrlFetchApp.fetch(portalApiUrl_(), {
+      method: 'post',
+      contentType: 'text/plain;charset=utf-8',
+      payload: JSON.stringify({ fn: 'apiInit', args: [portalToken] }),
+      muteHttpExceptions: true,
+      followRedirects: true,
+    });
+  } catch (e) {
+    if (e && e.status) throw e;
+    logEvent_('warn', 'auth', 'Studio portal unreachable', { error: String((e && e.message) || e).slice(0, 200) });
+    throw httpError_(502, PORTAL_TIMEOUT_NOTE_, 'PORTAL_UNREACHABLE');
+  }
+  const code = resp.getResponseCode();
+  let j = null;
+  try {
+    j = JSON.parse(resp.getContentText());
+  } catch (e) {
+    j = null;
+  }
+  if (code >= 400 || !j || typeof j !== 'object' || typeof j.ok !== 'boolean') {
+    logEvent_('warn', 'auth', 'Studio portal sent an unexpected reply', { code: code });
+    throw httpError_(502, 'The studio portal sent an unexpected reply. Please try again in a minute.', 'PORTAL_UNREACHABLE');
+  }
+  if (!j.ok) {
+    const msg = String(j.error || '');
+    if (/session|sign in|expired|token|log ?in/i.test(msg)) throw httpError_(401, 'Your studio portal session has ended. Sign in to the portal again.', 'UNAUTHORIZED');
+    throw httpError_(502, 'The studio portal could not check your sign-in: ' + msg.slice(0, 200), 'PORTAL_UNREACHABLE');
+  }
+  const user = j.data && j.data.user;
+  if (!user || typeof user !== 'object' || typeof user.role !== 'string') {
+    throw httpError_(502, 'The studio portal sent an unexpected reply. Please try again in a minute.', 'PORTAL_UNREACHABLE');
+  }
+  return { role: user.role, name: typeof user.name === 'string' ? user.name.slice(0, 80) : '' };
+}
+
+function hPortalLogin_(req) {
+  const body = requireBody_(req.body);
+  const issues = [];
+  const portalToken = vStr_(issues, body, 'portalToken', { required: true, max: 512, raw: true, label: 'portalToken' });
+  if (portalToken && (portalToken.length < 8 || !/^[\x21-\x7e]+$/.test(portalToken))) issue_(issues, 'portalToken', 'portalToken is not a portal session token');
+  finish_(issues);
+  const cfg = adminConfig_();
+  if (!cfg.email || cfg.password.length < 8) {
+    throw httpError_(503, 'Admin login is not set up yet. Add ADMIN_EMAIL and ADMIN_PASSWORD (8+ characters) in Script Properties.', 'SETUP_REQUIRED');
+  }
+  const rk = rateKey_('portal', portalToken);
+  if (readCounter_(rk, LOGIN_WINDOW_S_) >= PORTAL_MAX_FAILS_ || readCounter_('portal:all', LOGIN_WINDOW_S_) >= PORTAL_MAX_FAILS_GLOBAL_) {
+    throw httpError_(429, 'Too many failed studio sign-ins. Please wait 15 minutes and try again.', 'RATE_LIMITED');
+  }
+  const ck = 'psso:' + sha256Hex_(portalToken);
+  let who = null;
+  try {
+    const raw = cache_().get(ck);
+    who = raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    who = null;
+  }
+  if (!who || typeof who.role !== 'string') {
+    try {
+      who = portalWhoIs_(portalToken);
+    } catch (e) {
+      if (e && (e.status === 401 || e.status === 403)) {
+        bumpCounter_(rk, LOGIN_WINDOW_S_);
+        bumpCounter_('portal:all', LOGIN_WINDOW_S_);
+      }
+      throw e;
+    }
+    try {
+      cache_().put(ck, JSON.stringify(who), PORTAL_SSO_CACHE_S_);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+  if (who.role !== 'Admin') {
+    bumpCounter_(rk, LOGIN_WINDOW_S_);
+    bumpCounter_('portal:all', LOGIN_WINDOW_S_);
+    logEvent_('warn', 'auth', 'Studio portal sign-in refused (role)', { role: String(who.role).slice(0, 30) });
+    throw httpError_(403, 'Only studio admins can open the website screens.', 'FORBIDDEN');
+  }
+  return { status: 200, data: issueSession_(cfg, who.name || null) };
 }
 
 /** Validates req.token. Returns the admin email or throws 401. */

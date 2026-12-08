@@ -397,7 +397,7 @@ export default function AdminPricingOffers() {
                     hint={parseRupees(p.price) !== null && p.months > 1 ? `${formatRupeesFloor(Math.floor((parseRupees(p.price) as number) / p.months))} per month` : undefined}
                   />
                   <label className="flex items-center gap-2 text-sm text-(--admin-body) cursor-pointer">
-                    <input type="radio" name="best-value" className="accent-emerald-500" checked={p.highlight} onChange={() => set({ plans: form.plans.map((x) => ({ ...x, highlight: x.planId === p.planId })) })} aria-label={`Mark the ${p.title} as Best Value`} />
+                    <input type="radio" name="best-value" checked={p.highlight} onChange={() => set({ plans: form.plans.map((x) => ({ ...x, highlight: x.planId === p.planId })) })} aria-label={`Mark the ${p.title} as Best Value`} />
                     Best Value
                   </label>
                 </div>
@@ -459,7 +459,7 @@ export default function AdminPricingOffers() {
                   <label key={id} className="flex items-center gap-2 text-sm text-(--admin-body) cursor-pointer">
                     <input
                       type="checkbox"
-                      className="accent-emerald-500"
+                     
                       checked={form.bonuses.planIds.includes(id)}
                       onChange={(e) => set({ bonuses: { ...form.bonuses, planIds: e.target.checked ? PLAN_IDS.filter((x) => x === id || form.bonuses.planIds.includes(x)) : form.bonuses.planIds.filter((x) => x !== id) } })}
                     />

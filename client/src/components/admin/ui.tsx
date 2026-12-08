@@ -1,5 +1,6 @@
 /**
- * Admin UI primitives (live admin look). OWNER: Admin-frontend dev.
+ * Admin UI primitives in the studio portal's design system (see ./admin.css and client/portal-upstream/app.css).
+ * OWNER: Admin-frontend dev.
  */
 import {
   useEffect,
@@ -9,14 +10,14 @@ import {
   type ReactNode,
   type TextareaHTMLAttributes,
 } from 'react';
-import { AlertTriangle, Inbox, Loader2, RefreshCw, X } from 'lucide-react';
+import { AlertTriangle, Inbox, RefreshCw, X } from 'lucide-react';
 import {
   btnSecondary,
   cardCls,
   cx,
   errorTextCls,
   hintCls,
-  iconBtn,
+  iconBtnBox,
   inputCls,
   inputErrorCls,
   labelCls,
@@ -43,19 +44,15 @@ export function AdminPage({
   wide?: boolean;
 }) {
   return (
-    <div className="flex-1 min-w-0 text-(--admin-fg)">
-      <header className="bg-(--admin-surface) border-b border-(--admin-line)/50 md:sticky md:top-0 z-30">
-        <div className="px-4 sm:px-6 py-4 flex flex-wrap gap-4 items-center justify-between">
-          <div className="min-w-0">
-            <h1 className="text-xl font-bold bg-gradient-to-r from-(--admin-brand-from) to-(--admin-brand-to) bg-clip-text text-transparent">
-              {title}
-            </h1>
-            {subtitle && <p className="text-sm text-(--admin-muted) mt-1">{subtitle}</p>}
-          </div>
-          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+    <div className="ys-page text-(--admin-fg)">
+      <header className="ys-topbar">
+        <div className="ttl">
+          <h1>{title}</h1>
+          {subtitle && <p className="date">{subtitle}</p>}
         </div>
+        {actions && <div className="acts">{actions}</div>}
       </header>
-      <main className={cx('p-4 sm:p-6', wide ? '' : 'max-w-6xl')}>{children}</main>
+      <main className={cx('ys-content', wide ? '' : 'max-w-6xl')}>{children}</main>
     </div>
   );
 }
@@ -64,12 +61,14 @@ export function AdminPage({
 /* Feedback states                                                           */
 /* ------------------------------------------------------------------------ */
 
+/** Portal `.spin` ring (white inside solid buttons). */
 export function Spinner({ size = 16, className = '' }: { size?: number; className?: string }) {
-  return <Loader2 size={size} className={cx('animate-spin', className)} aria-hidden="true" />;
+  return <span className={cx('ys-spin', className)} style={{ width: size, height: size }} aria-hidden="true" />;
 }
 
+/** Portal `.sk` shimmer. */
 export function Skeleton({ className = '' }: { className?: string }) {
-  return <div className={cx('animate-pulse rounded-lg bg-(--admin-hover)', className)} aria-hidden="true" />;
+  return <div className={cx('ys-sk', className)} aria-hidden="true" />;
 }
 
 /** Card-shaped loading placeholder list. */
@@ -90,12 +89,14 @@ export function LoadingCards({ label, count = 3, className = '' }: { label: stri
 
 export function ErrorState({ message, onRetry, title }: { message: string; onRetry?: () => void; title?: string }) {
   return (
-    <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-5 text-sm text-(--admin-danger)">
+    <div role="alert" className="ys-card text-sm">
       <div className="flex items-start gap-3">
-        <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-(--bad-soft) text-(--bad)">
+          <AlertTriangle size={17} aria-hidden="true" />
+        </span>
         <div className="min-w-0">
-          {title && <p className="font-medium">{title}</p>}
-          <p className={title ? 'mt-1' : ''}>{message}</p>
+          <p className="font-bold text-(--admin-fg)">{title ?? 'Couldn’t load this.'}</p>
+          <p className="mt-1 text-(--admin-muted)">{message}</p>
           {onRetry && (
             <button type="button" onClick={onRetry} className={cx(btnSecondary, 'mt-3')}>
               <RefreshCw size={15} aria-hidden="true" /> Try again
@@ -119,12 +120,10 @@ export function EmptyState({
   icon?: ReactNode;
 }) {
   return (
-    <div className="text-center py-14 px-4 rounded-xl border border-dashed border-(--admin-line)">
-      <div className="w-14 h-14 bg-(--admin-hover) rounded-full flex items-center justify-center mx-auto mb-4 text-(--admin-subtle)">
-        {icon ?? <Inbox size={22} aria-hidden="true" />}
-      </div>
-      <h3 className="text-base font-medium text-(--admin-body) mb-1">{title}</h3>
-      {text && <p className="text-(--admin-subtle) text-sm">{text}</p>}
+    <div className="ys-empty">
+      <div className="big">{icon ?? <Inbox size={22} aria-hidden="true" />}</div>
+      <h3>{title}</h3>
+      {text && <p>{text}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -143,15 +142,10 @@ export function Notice({
   title?: ReactNode;
   role?: string;
 }) {
-  const toneCls = {
-    amber: 'border-amber-500/40 bg-amber-500/10 text-(--admin-warning)',
-    red: 'border-red-500/30 bg-red-500/10 text-(--admin-danger)',
-    green: 'border-emerald-500/30 bg-emerald-500/10 text-(--admin-accent-soft)',
-    blue: 'border-sky-500/30 bg-sky-500/10 text-(--admin-info)',
-  }[tone];
+  const toneCls = { amber: '', red: 'bad', green: 'ok', blue: 'info' }[tone];
   return (
-    <div role={role} className={cx('rounded-xl border p-3 sm:p-4 text-sm', toneCls, className)}>
-      {title && <p className="font-medium">{title}</p>}
+    <div role={role} className={cx('ys-banner block', toneCls, className)}>
+      {title && <p className="font-bold">{title}</p>}
       <div className={title ? 'mt-1' : ''}>{children}</div>
     </div>
   );
@@ -185,7 +179,7 @@ export function CardTitle({ id, children, description, actions }: { id?: string;
   return (
     <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
-        <h2 id={id} className="text-base font-semibold text-(--admin-fg)">
+        <h2 id={id} className="text-[15px] font-bold text-(--admin-fg)">
           {children}
         </h2>
         {description && <p className="mt-1 text-sm text-(--admin-muted)">{description}</p>}
@@ -415,14 +409,8 @@ export function Toggle({
         aria-describedby={description ? `${fid}-desc` : undefined}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={cx(
-          'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-(--admin-bg)',
-          checked ? 'bg-emerald-600' : 'bg-(--admin-control)',
-        )}
-      >
-        <span className={cx('inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform', checked ? 'translate-x-5' : 'translate-x-0.5')} />
-      </button>
+        className="ys-switch mt-0.5"
+      />
     </div>
   );
 }
@@ -438,7 +426,7 @@ export function Checkbox({ checked, onChange, label, id, disabled, description }
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 shrink-0 accent-emerald-500 cursor-pointer"
+        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer"
       />
       <label htmlFor={fid} className="text-sm text-(--admin-body) cursor-pointer">
         {label}
@@ -517,28 +505,20 @@ export function Modal({
   const width = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' }[size];
   return (
     <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
-      <div
-        ref={ref}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        tabIndex={-1}
-        className={cx('relative flex w-full flex-col bg-(--admin-raised) text-(--admin-text) rounded-t-2xl sm:rounded-2xl border border-(--admin-line)/50 max-h-[92vh] shadow-2xl outline-none', width)}
-      >
-        <div className="flex items-start justify-between gap-3 p-4 sm:p-5 border-b border-(--admin-line)/30">
+      <div className="ys-scrim" onClick={onClose} aria-hidden="true" />
+      <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className={cx('ys-modal', width)}>
+        <div className="grab" aria-hidden="true" />
+        <div className="hd">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-lg font-bold text-(--admin-fg)">
-              {title}
-            </h2>
-            {description && <p className="mt-1 text-sm text-(--admin-muted)">{description}</p>}
+            <h2 id={titleId}>{title}</h2>
+            {description && <p>{description}</p>}
           </div>
-          <button type="button" onClick={onClose} className={iconBtn} aria-label="Close">
-            <X size={18} aria-hidden="true" />
+          <button type="button" onClick={onClose} className={iconBtnBox} aria-label="Close">
+            <X aria-hidden="true" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-2 p-4 sm:p-5 border-t border-(--admin-line)/30">{footer}</div>}
+        <div className="bd">{children}</div>
+        {footer && <div className="ft">{footer}</div>}
       </div>
     </div>
   );
@@ -551,25 +531,16 @@ export function Drawer({ open, onClose, title, children, footer }: { open: boole
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[70] flex justify-end">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden="true" />
-      <div
-        ref={ref}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        tabIndex={-1}
-        className="relative flex h-full w-full max-w-xl flex-col bg-(--admin-raised) text-(--admin-text) border-l border-(--admin-line)/50 shadow-2xl outline-none"
-      >
-        <div className="flex items-start justify-between gap-3 p-4 sm:p-5 border-b border-(--admin-line)/30">
-          <h2 id={titleId} className="min-w-0 text-lg font-bold text-(--admin-fg)">
-            {title}
-          </h2>
-          <button type="button" onClick={onClose} className={iconBtn} aria-label="Close">
-            <X size={18} aria-hidden="true" />
+      <div className="ys-scrim" onClick={onClose} aria-hidden="true" />
+      <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className="ys-drawer">
+        <div className="hd">
+          <h2 id={titleId}>{title}</h2>
+          <button type="button" onClick={onClose} className={iconBtnBox} aria-label="Close">
+            <X aria-hidden="true" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-2 p-4 border-t border-(--admin-line)/30">{footer}</div>}
+        <div className="bd">{children}</div>
+        {footer && <div className="ft">{footer}</div>}
       </div>
     </div>
   );
@@ -578,24 +549,37 @@ export function Drawer({ open, onClose, title, children, footer }: { open: boole
 /** Definition list row for detail views. */
 export function DetailRow({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[minmax(7rem,38%)_1fr] gap-3 py-2 border-b border-(--admin-line)/30 last:border-b-0 text-sm">
-      <dt className="text-(--admin-subtle)">{label}</dt>
+    <div className="grid grid-cols-[minmax(7rem,38%)_1fr] gap-3 py-2.5 border-b border-(--line) last:border-b-0 text-sm">
+      <dt className="text-[12.5px] text-(--admin-muted)">{label}</dt>
       <dd className="min-w-0 break-words text-(--admin-text)">{children}</dd>
     </div>
   );
 }
 
+/** Portal KPI `.tile`: icon, big number, label. */
 export function StatCard({ label, value, hint, icon, tone = 'green' }: { label: ReactNode; value: ReactNode; hint?: ReactNode; icon?: ReactNode; tone?: 'green' | 'amber' | 'blue' | 'red' }) {
-  const toneCls = { green: 'bg-emerald-600/15 text-(--admin-accent)', amber: 'bg-amber-500/15 text-(--admin-warning)', blue: 'bg-sky-500/15 text-(--admin-info)', red: 'bg-red-500/15 text-(--admin-danger)' }[tone];
+  const toneCls = { green: 'ok', amber: 'warn', blue: 'info', red: 'bad' }[tone];
   return (
-    <div className="rounded-xl border border-(--admin-line)/40 bg-(--admin-raised) p-4 sm:p-5">
-      <div className="flex items-start gap-3">
-        {icon && <div className={cx('flex h-10 w-10 shrink-0 items-center justify-center rounded-lg', toneCls)}>{icon}</div>}
-        <div className="min-w-0">
-          <p className="text-sm text-(--admin-muted)">{label}</p>
-          <p className="mt-0.5 text-2xl font-bold tabular-nums text-(--admin-fg)">{value}</p>
-          {hint && <p className="mt-0.5 text-xs text-(--admin-subtle)">{hint}</p>}
-        </div>
+    <div className="ys-tile">
+      {icon && <div className={cx('ic', toneCls)}>{icon}</div>}
+      <p className="v">{value}</p>
+      <p className="l">{label}</p>
+      {hint && <p className="h">{hint}</p>}
+    </div>
+  );
+}
+
+/** Portal `.sheet` (bottom sheet, phones): scrim + panel with a grab handle. Same focus trap / Esc as Modal. */
+export function Sheet({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogBehaviour(open, onClose, ref);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-[75]">
+      <div className="ys-scrim" onClick={onClose} aria-hidden="true" />
+      <div ref={ref} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} className="ys-sheet">
+        <div className="grab" aria-hidden="true" />
+        {children}
       </div>
     </div>
   );
@@ -613,13 +597,13 @@ export function Pagination({ page, limit, total, onPage, label = 'items' }: { pa
         Showing {from.toLocaleString('en-IN')}–{to.toLocaleString('en-IN')} of {total.toLocaleString('en-IN')} {label}
       </p>
       <div className="flex items-center gap-2">
-        <button type="button" className={btnSecondary} onClick={() => onPage(page - 1)} disabled={page <= 1}>
+        <button type="button" className={cx(btnSecondary, 'sm')} onClick={() => onPage(page - 1)} disabled={page <= 1}>
           Previous
         </button>
         <span className="tabular-nums" aria-current="page">
           Page {page} of {pages}
         </span>
-        <button type="button" className={btnSecondary} onClick={() => onPage(page + 1)} disabled={page >= pages}>
+        <button type="button" className={cx(btnSecondary, 'sm')} onClick={() => onPage(page + 1)} disabled={page >= pages}>
           Next
         </button>
       </div>

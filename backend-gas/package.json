@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node --test test/unit.test.mjs test/payments.test.mjs test/admin.test.mjs test/sheets.test.mjs",
+    "test": "node build.mjs && node --test test/unit.test.mjs test/payments.test.mjs test/admin.test.mjs test/sheets.test.mjs test/sso.test.mjs test/leads.test.mjs",
     "test:stress": "node build.mjs && node --test test/stress.test.mjs",
     "dev": "node dev/server.mjs"
   },

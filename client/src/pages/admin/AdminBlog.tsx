@@ -63,7 +63,7 @@ export default function AdminBlog() {
       }
     >
       <div className="mb-6 flex items-center gap-3 rounded-xl border border-(--admin-line)/30 bg-(--admin-raised) p-4 max-w-md">
-        <div className="w-10 h-10 bg-emerald-600/20 rounded-lg flex items-center justify-center">
+        <div className="w-10 h-10 bg-(--sage-soft) text-(--sage) rounded-xl flex items-center justify-center">
           <span className="text-(--admin-accent) text-lg font-bold">{posts.length}</span>
         </div>
         <div>
@@ -95,7 +95,7 @@ export default function AdminBlog() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-(--admin-subtle)">
-                  <span className="rounded-full bg-emerald-600/15 px-2 py-0.5 text-(--admin-accent)">{p.category || 'Meditation'}</span>
+                  <span className="ys-chip ok plain">{p.category || 'Meditation'}</span>
                   <span className="inline-flex items-center gap-1">
                     <CalendarDays size={12} aria-hidden="true" /> {formatDateIST(p.createdAt)}
                   </span>
@@ -223,7 +223,7 @@ function BlogEditor({ post, onClose, onSaved }: { post: BlogPost | null; onClose
 
   return (
     <Modal open onClose={() => void close()} title={post ? 'Edit Blog Post' : 'Create New Post'} size="xl">
-      <div role="tablist" aria-label="Editor" className="mb-4 flex gap-2">
+      <div role="tablist" aria-label="Editor" className="ys-segs mb-4">
         {(['write', 'preview'] as const).map((t) => (
           <button
             key={t}
@@ -231,7 +231,7 @@ function BlogEditor({ post, onClose, onSaved }: { post: BlogPost | null; onClose
             type="button"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={cx('rounded-lg px-4 py-2 text-sm font-medium border cursor-pointer', tab === t ? 'bg-emerald-600/15 text-(--admin-accent) border-emerald-500/40' : 'border-(--admin-line) text-(--admin-muted)')}
+            className="ys-seg"
           >
             {t === 'write' ? 'Write' : 'Preview'}
           </button>

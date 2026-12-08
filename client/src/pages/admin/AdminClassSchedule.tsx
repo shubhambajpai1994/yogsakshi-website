@@ -149,11 +149,11 @@ export default function AdminClassSchedule() {
                       <label
                         key={d}
                         className={cx(
-                          'flex items-center gap-2 rounded-lg border px-3 py-2 text-sm cursor-pointer transition-colors',
-                          on ? 'border-emerald-500/50 bg-emerald-600/10 text-(--admin-accent)' : 'border-(--admin-line) text-(--admin-muted)',
+                          'flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold cursor-pointer transition-colors',
+                          on ? 'border-(--ink) bg-(--ink) text-white' : 'border-(--admin-line) bg-(--surface) text-(--admin-body)',
                         )}
                       >
-                        <input type="checkbox" className="accent-emerald-500" checked={on} onChange={() => setForm({ ...form, days: on ? form.days.filter((x) => x !== d) : [...form.days, d] })} />
+                        <input type="checkbox" checked={on} onChange={() => setForm({ ...form, days: on ? form.days.filter((x) => x !== d) : [...form.days, d] })} />
                         {d}
                       </label>
                     );

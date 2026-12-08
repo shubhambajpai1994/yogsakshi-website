@@ -11,15 +11,16 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "concurrently -k -n api,client -c green,cyan \"npm run dev -w backend-gas\" \"npm run dev -w client\"",
+    "dev": "concurrently -k -n api,client -c green,cyan \"npm run dev -w backend-gas\" \"PORTAL_DEV_API_URL=/__portal/exec npm run dev -w client\"",
     "dev:frontend": "MOCK_API=1 npm run dev -w client",
     "build": "npm run build -w client",
     "build:pages": "npm run build:pages -w client",
     "build:demo": "npm run build:demo -w client",
     "preview": "npm run preview -w client",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm test --workspaces --if-present",
-    "fetch-assets": "node scripts/fetch-assets.mjs"
+    "test": "npm test --workspaces --if-present && node --test client/portal-addon/compose.test.mjs",
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "sync-portal": "node scripts/sync-portal.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.2.0",

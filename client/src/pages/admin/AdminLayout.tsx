@@ -1,67 +1,86 @@
 /**
- * Admin shell for /admin/*: auth gate, sidebar (live order + Bookings), theme
- * toggle, backend / session banners, toasts, confirm dialogs and the
- * unsaved-changes guard. OWNER: Admin-frontend dev.
+ * Admin shell for /admin/*. The website admin is part of the studio team portal ("Website" tabs, Admin role),
+ * so this shell has three modes (components/admin/portalBridge.ts):
+ *
+ *  - embed       inside the portal's website frame: only the screen (no sidebar / top bar / bottom nav).
+ *                Sign-in comes from the portal (single sign-on, website.js); the email + password screen shows
+ *                when that fails. Route changes, unsaved changes and "sign in again" go to the portal by postMessage.
+ *  - redirect    /admin/<screen> opened directly → the matching portal tab (<base>portal/#/web-<screen>).
+ *  - standalone  /admin?standalone=1 (escape hatch, kept for this browser tab) and the demo build: the full
+ *                website admin with the portal-style sidebar, phone top bar + bottom nav + "More" sheet.
+ *
+ * Common: auth gate, backend / session banners, toasts, confirm dialogs, unsaved-changes guard.
+ * Look: the studio portal's design system (components/admin/admin.css). OWNER: Admin-frontend dev.
  */
-import { Suspense, useCallback, useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router';
 import {
   BookOpen,
   CalendarClock,
   CircleHelp,
   ExternalLink,
   FileText,
+  Filter,
+  Flower2,
   IndianRupee,
   LayoutDashboard,
   LogOut,
   Mail,
-  Menu,
   MessageSquareQuote,
-  Moon,
+  MoreHorizontal,
   Newspaper,
   PanelTop,
-  Sun,
   Ticket,
   Wallet,
-  X,
 } from 'lucide-react';
 import type { AdminUser, LoginResponse } from '@shared/types';
 import { ADMIN_UNAUTHORIZED_EVENT, adminToken } from '@/lib/api';
 import { adminApi } from '@/lib/adminApi';
 import { useDocumentTitle } from '@/components/SeoHead';
-import {
-  AdminThemeProvider,
-  ConfirmProvider,
-  ToastProvider,
-  UnsavedChangesProvider,
-  useAdminTheme,
-  useConfirmLeave,
-} from '@/components/admin/AdminProviders';
+import { AdminThemeProvider, ConfirmProvider, ToastProvider, UnsavedChangesProvider, useConfirmLeave } from '@/components/admin/AdminProviders';
 import { BackendBanner, SessionBanner, sessionExpiry, useSessionCountdown } from '@/components/admin/BackendStatus';
-import { withBase } from '@/config';
-import { Skeleton, Spinner } from '@/components/admin/ui';
-import { cx, focusRing } from '@/components/admin/styles';
+import {
+  ADMIN_MODE,
+  INITIAL_SSO_STATUS,
+  IS_EMBED,
+  onPortalMessage,
+  portalUrlFor,
+  postToPortal,
+  redirectToPortal,
+  ssoNotice,
+} from '@/components/admin/portalBridge';
+import { IS_DEMO, withBase } from '@/config';
+import { Sheet, Skeleton } from '@/components/admin/ui';
+import { cx } from '@/components/admin/styles';
+import logoUrl from '@/components/admin/assets/logo.svg';
+import logoWhiteUrl from '@/components/admin/assets/logo-white.svg';
+import '@/components/admin/admin.css';
 import AdminLogin from './AdminLogin';
 
-type NavItem = { name: string; path: string; icon: typeof LayoutDashboard; end?: boolean; match?: string };
+type NavItem = { name: string; short?: string; path: string; icon: typeof LayoutDashboard; end?: boolean; match?: string };
 
-// Live sidebar order (AdminLayout chunk) with Dashboard first and Bookings added after Enquiries.
+// Same screens and order as the portal's "Website" group (client/portal-addon/website.js).
 const NAV: NavItem[] = [
-  { name: 'Dashboard', path: '/admin', icon: LayoutDashboard, end: true },
+  { name: 'Dashboard', short: 'Home', path: '/admin', icon: LayoutDashboard, end: true },
+  { name: 'Bookings', path: '/admin/bookings', icon: Wallet },
+  { name: 'Leads', path: '/admin/leads', icon: Filter },
+  { name: 'Enquiries', path: '/admin/enquiries', icon: Mail },
   { name: 'Testimonials', path: '/admin/testimonials', icon: MessageSquareQuote },
-  { name: 'Class Schedule', path: '/admin/schedule', icon: CalendarClock },
-  { name: 'Pricing & Offers', path: '/admin/pricing', icon: IndianRupee },
+  { name: 'Class schedule', path: '/admin/schedule', icon: CalendarClock },
+  { name: 'Pricing & offers', path: '/admin/pricing', icon: IndianRupee },
   { name: 'Coupons', path: '/admin/coupons', icon: Ticket },
   { name: 'Pages', path: '/admin/pages/home', icon: FileText, match: '/admin/pages' },
   { name: 'FAQs', path: '/admin/faqs', icon: CircleHelp },
-  { name: 'Blogs', path: '/admin/blog', icon: Newspaper },
-  { name: 'Popup Banner', path: '/admin/popup-banner', icon: PanelTop },
-  { name: 'Enquiries', path: '/admin/enquiries', icon: Mail },
-  { name: 'Bookings', path: '/admin/bookings', icon: Wallet },
-  { name: 'Help & Guide', path: '/admin/guide', icon: BookOpen },
+  { name: 'Blog', path: '/admin/blog', icon: Newspaper },
+  { name: 'Popup banner', path: '/admin/popup-banner', icon: PanelTop },
+  { name: 'Help & guide', short: 'Help', path: '/admin/guide', icon: BookOpen },
 ];
+/** Phone bottom nav (standalone): these + More. */
+const BNAV = ['/admin', '/admin/bookings', '/admin/enquiries', '/admin/pages/home'];
+const ICON = { size: 19, strokeWidth: 1.8, 'aria-hidden': true } as const;
 
 const ADMIN_KEY = 'ys_admin_user';
+const SSO_KEY = 'ys_admin_sso'; // set by the portal's website.js when the session came from single sign-on
 
 function readAdmin(): Pick<AdminUser, 'email' | 'name'> | null {
   try {
@@ -72,12 +91,22 @@ function readAdmin(): Pick<AdminUser, 'email' | 'name'> | null {
   }
 }
 
+const initials = (s: string) =>
+  s
+    .replace(/@.*/, '')
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join('') || 'A';
+
 export default function AdminLayout() {
+  if (ADMIN_MODE === 'redirect') return <PortalRedirect />;
   return (
     <AdminThemeProvider>
       <ToastProvider>
         <ConfirmProvider>
-          <UnsavedChangesProvider>
+          <UnsavedChangesProvider onDirtyChange={IS_EMBED ? (dirty) => postToPortal({ type: 'dirty', dirty }) : undefined}>
             <AuthGate />
           </UnsavedChangesProvider>
         </ConfirmProvider>
@@ -86,30 +115,70 @@ export default function AdminLayout() {
   );
 }
 
-type AuthState = 'checking' | 'in' | 'out';
+/** /admin/<screen> outside the portal → the portal tab for that screen. */
+function PortalRedirect() {
+  const location = useLocation();
+  useDocumentTitle('Admin | Yog Sakshi');
+  useEffect(() => {
+    redirectToPortal(location.pathname, location.search);
+  }, [location.pathname, location.search]);
+  return (
+    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', fontFamily: 'system-ui, sans-serif', color: '#6b6b6b', fontSize: 14 }} role="status">
+      <a href={portalUrlFor(location.pathname)} style={{ color: 'inherit' }}>
+        Opening the studio portal…
+      </a>
+    </div>
+  );
+}
+
+type AuthState = 'checking' | 'in' | 'out' | 'sso';
 
 function AuthGate() {
-  const [auth, setAuth] = useState<AuthState>(() => (adminToken.get() ? 'checking' : 'out'));
-  const [notice, setNotice] = useState<string | null>(null);
+  const [auth, setAuth] = useState<AuthState>(() => (adminToken.get() ? 'checking' : IS_EMBED && INITIAL_SSO_STATUS == null ? 'sso' : 'out'));
+  const [notice, setNotice] = useState<string | null>(() => (INITIAL_SSO_STATUS != null && !adminToken.get() ? ssoNotice(INITIAL_SSO_STATUS) : null));
   const [admin, setAdmin] = useState(readAdmin);
 
   const expire = useCallback((message = 'Session expired. Please sign in again.') => {
     adminToken.clear();
     sessionExpiry.clear();
     setNotice(message);
-    setAuth('out');
+    setAuth(IS_EMBED ? 'sso' : 'out');
   }, []);
 
-  // 401 from any admin request → back to login.
+  // 401 from any admin request → back to login (in the portal: first ask the portal for a fresh sign-on).
   useEffect(() => {
     const onUnauthorized = () => {
       sessionExpiry.clear();
       setNotice('Session expired. Please sign in again.');
-      setAuth('out');
+      setAuth(IS_EMBED ? 'sso' : 'out');
     };
     window.addEventListener(ADMIN_UNAUTHORIZED_EVENT, onUnauthorized);
     return () => window.removeEventListener(ADMIN_UNAUTHORIZED_EVENT, onUnauthorized);
   }, []);
+
+  // Embed: single sign-on through the portal (website.js exchanges the portal session for a website token).
+  useEffect(() => {
+    if (auth !== 'sso') return;
+    const off = onPortalMessage((m) => {
+      if (m.type !== 'sso') return;
+      if (m.ok && adminToken.get()) {
+        setNotice(null);
+        setAuth('checking');
+      } else {
+        setNotice(ssoNotice(m.status, m.error));
+        setAuth('out');
+      }
+    });
+    postToPortal({ type: 'signin-needed', reason: adminToken.get() ? 'unauthorized' : 'no-token' });
+    const t = window.setTimeout(() => {
+      setNotice(ssoNotice(502));
+      setAuth('out');
+    }, 35_000);
+    return () => {
+      off();
+      window.clearTimeout(t);
+    };
+  }, [auth]);
 
   // Validate a stored token once.
   useEffect(() => {
@@ -124,9 +193,11 @@ function AuthGate() {
       .me(ctrl.signal)
       .then((res) => {
         if (res?.admin) {
-          setAdmin(res.admin);
+          // the portal may have stored a friendlier name (the studio user's) — keep it
+          setAdmin((prev) => ({ email: res.admin.email, name: (localStorage.getItem(SSO_KEY) && prev?.name) || res.admin.name }));
           try {
-            localStorage.setItem(ADMIN_KEY, JSON.stringify({ email: res.admin.email, name: res.admin.name }));
+            const prev = readAdmin();
+            localStorage.setItem(ADMIN_KEY, JSON.stringify({ email: res.admin.email, name: (localStorage.getItem(SSO_KEY) && prev?.name) || res.admin.name }));
           } catch {
             /* ignore */
           }
@@ -148,6 +219,7 @@ function AuthGate() {
     setAdmin(a);
     try {
       localStorage.setItem(ADMIN_KEY, JSON.stringify(a));
+      localStorage.removeItem(SSO_KEY);
     } catch {
       /* ignore */
     }
@@ -155,25 +227,102 @@ function AuthGate() {
     setAuth('in');
   };
 
+  useEmbedChrome();
+
+  // Embed, not signed in yet: a Website tab clicked in the portal still moves this frame to that screen.
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!IS_EMBED || auth === 'in') return;
+    return onPortalMessage((m) => {
+      if (m.type === 'navigate' && typeof m.path === 'string' && /^\/admin(\/|\?|$)/.test(m.path)) navigate(m.path, { replace: true });
+    });
+  }, [auth, navigate]);
+
   if (auth === 'out') return <AdminLogin notice={notice} onLoggedIn={onLoggedIn} />;
-  if (auth === 'checking') {
+  if (auth === 'checking' || auth === 'sso') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-(--admin-bg) text-(--admin-muted)" role="status">
-        <Spinner size={28} className="text-(--admin-accent)" />
-        <span className="sr-only">Checking your session…</span>
+      <div className="ys-boot" role="status">
+        <img src={logoUrl} alt="Yog Sakshi Studio" />
+        <span className="ys-spin" aria-hidden="true" />
+        <span className={auth === 'sso' ? 'ys-boot-note' : 'sr-only'}>{auth === 'sso' ? 'Signing you in with your studio account…' : 'Checking your session…'}</span>
       </div>
     );
   }
+  if (IS_EMBED) return <EmbedShell onExpired={() => expire()} />;
   return <Shell admin={admin} onExpired={() => expire()} onSignedOut={() => expire('You have signed out.')} />;
 }
 
+/** Embed mode: <html data-admin-embed> (CSS hooks) and "ready" for the portal. */
+function useEmbedChrome() {
+  useLayoutEffect(() => {
+    if (!IS_EMBED) return;
+    const el = document.documentElement;
+    el.dataset.adminEmbed = '';
+    postToPortal({ type: 'ready' });
+    return () => {
+      delete el.dataset.adminEmbed;
+    };
+  }, []);
+}
+
+/** The screen alone, inside the portal's website frame. */
+function EmbedShell({ onExpired }: { onExpired: () => void }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const confirmLeave = useConfirmLeave();
+  const minutesLeft = useSessionCountdown(onExpired);
+  useDocumentTitle('Website | Yog Sakshi Admin');
+
+  const here = location.pathname + location.search;
+  const hereRef = useRef(here);
+  hereRef.current = here;
+
+  // Tell the portal where we are (it highlights the matching Website tab).
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    q.delete('embed');
+    q.delete('sso');
+    const qs = q.toString();
+    postToPortal({ type: 'route', path: location.pathname + (qs ? `?${qs}` : ''), title: document.title });
+  }, [location.pathname, location.search]);
+
+  // The portal asks for another screen (a Website tab was clicked): same guard as an in-app link.
+  useEffect(
+    () =>
+      onPortalMessage((m) => {
+        if (m.type !== 'navigate' || typeof m.path !== 'string' || !/^\/admin(\/|\?|$)/.test(m.path)) return;
+        if (m.path === hereRef.current) return;
+        void confirmLeave().then((ok) => {
+          if (ok) navigate(m.path);
+          else postToPortal({ type: 'route', path: hereRef.current }); // stayed: the portal re-selects this tab
+        });
+      }),
+    [confirmLeave, navigate],
+  );
+
+  return (
+    <div className="ys-shell is-embed">
+      <div id="admin-main" className="ys-main" tabIndex={-1}>
+        <div className="ys-banners">
+          <BackendBanner />
+          <SessionBanner minutesLeft={minutesLeft} />
+        </div>
+        <Suspense fallback={<RouteSkeleton />}>
+          <Outlet />
+        </Suspense>
+      </div>
+    </div>
+  );
+}
+
+/** Standalone website admin (escape hatch / demo build): portal-style sidebar, phone top bar + bottom nav. */
 function Shell({ admin, onExpired, onSignedOut }: { admin: Pick<AdminUser, 'email' | 'name'> | null; onExpired: () => void; onSignedOut: () => void }) {
-  useDocumentTitle('Admin | Yog Sakshi');
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const minutesLeft = useSessionCountdown(onExpired);
   const confirmLeave = useConfirmLeave();
   const [newEnquiries, setNewEnquiries] = useState<number | null>(null);
+  useDocumentTitle('Admin | Yog Sakshi');
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
@@ -195,139 +344,135 @@ function Shell({ admin, onExpired, onSignedOut }: { admin: Pick<AdminUser, 'emai
     onSignedOut();
   };
 
-  const nav = (
-    <nav aria-label="Admin" className="flex-1 overflow-y-auto p-3 md:p-4 space-y-1">
-      <a
-        href={withBase('/')}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cx(
-          'flex items-center gap-3 px-3 md:px-4 py-2.5 text-sm font-medium text-(--admin-muted) rounded-lg hover:bg-(--admin-hover) hover:text-(--admin-fg) transition-colors mb-3 border border-transparent hover:border-(--admin-line)/50',
-          focusRing,
-        )}
-      >
-        <ExternalLink size={18} aria-hidden="true" /> View site
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
-      {NAV.map((item) => {
-        const Icon = item.icon;
-        const active = item.end ? location.pathname === item.path || location.pathname === `${item.path}/` : location.pathname.startsWith(item.match ?? item.path);
-        return (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            end={item.end}
-            aria-current={active ? 'page' : undefined}
-            className={cx(
-              'flex items-center gap-3 px-3 md:px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 border',
-              active ? 'bg-emerald-600/10 text-(--admin-accent) border-emerald-500/20' : 'text-(--admin-muted) hover:bg-(--admin-hover) hover:text-(--admin-fg) border-transparent',
-              focusRing,
-            )}
-          >
-            <Icon size={18} aria-hidden="true" className={cx('shrink-0', active ? 'text-(--admin-accent)' : 'text-(--admin-subtle)')} />
-            <span className="flex-1">{item.name}</span>
-            {item.path === '/admin/enquiries' && newEnquiries ? (
-              <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-semibold text-white" aria-label={`${newEnquiries} new`}>
-                {newEnquiries}
-              </span>
-            ) : null}
-          </NavLink>
-        );
-      })}
-    </nav>
-  );
+  const isActive = (item: NavItem) =>
+    item.end ? location.pathname === item.path || location.pathname === `${item.path}/` : location.pathname.startsWith(item.match ?? item.path);
+  const navBadge = (item: NavItem) => (item.path === '/admin/enquiries' && newEnquiries ? String(newEnquiries) : '');
 
-  const footer = (
-    <div className="p-3 md:p-4 border-t border-(--admin-line)/50 space-y-1">
-      {admin?.email && (
-        <p className="px-3 md:px-4 pb-2 text-xs text-(--admin-subtle) truncate" title={admin.email}>
-          Signed in as <span className="text-(--admin-muted)">{admin.email}</span>
-        </p>
-      )}
-      <ThemeToggle />
-      <button
-        type="button"
-        onClick={() => void signOut()}
-        className={cx(
-          'flex items-center gap-3 w-full px-3 md:px-4 py-2.5 text-sm font-medium text-(--admin-danger) rounded-lg hover:bg-red-400/10 transition-colors border border-transparent hover:border-red-400/20 cursor-pointer',
-          focusRing,
-        )}
-      >
-        <LogOut size={18} aria-hidden="true" /> Sign Out
+  const adminName = admin?.name?.trim() || 'Admin';
+  const me = (
+    <div className="ys-me">
+      <span className="ys-avatar" aria-hidden="true">
+        {initials(admin?.name?.trim() || admin?.email || 'Admin')}
+      </span>
+      <div className="who">
+        <b title={admin?.email}>{adminName}</b>
+        <span title={admin?.email}>{admin?.email ? admin.email : 'Website admin'}</span>
+      </div>
+      <button type="button" onClick={() => void signOut()} title="Sign out of the admin" aria-label="Sign out of the admin">
+        <LogOut aria-hidden="true" />
       </button>
     </div>
   );
 
+  const badge = (n: string, label: string) =>
+    n ? (
+      <span className="badge" aria-label={`${n} ${label}`}>
+        {n}
+      </span>
+    ) : null;
+
+  const navLinks = () => (
+    <>
+      <div className="group">Website</div>
+      {NAV.map((item) => {
+        const Icon = item.icon;
+        const active = isActive(item);
+        return (
+          <Link key={item.path} to={item.path} className={cx(active && 'on')} aria-current={active ? 'page' : undefined}>
+            <Icon {...ICON} />
+            <span>{item.name}</span>
+            {badge(navBadge(item), 'new')}
+          </Link>
+        );
+      })}
+      <a href={withBase('/')} target="_blank" rel="noopener noreferrer">
+        <ExternalLink {...ICON} />
+        <span>View website</span>
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+      {!IS_DEMO && (
+        <a href={portalUrlFor(location.pathname)}>
+          <Flower2 {...ICON} />
+          <span>Open in the studio portal</span>
+        </a>
+      )}
+    </>
+  );
+
+  const moreBadge = NAV.filter((n) => !BNAV.includes(n.path)).reduce((a, n) => a + (parseInt(navBadge(n), 10) || 0), 0);
+
   return (
-    <div className="flex flex-col md:flex-row min-h-screen md:h-screen md:overflow-hidden bg-(--admin-bg) text-(--admin-text)">
-      <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-white">
+    <div className="ys-shell">
+      <a href="#admin-main" className="ys-skip ys-btn sm">
         Skip to content
       </a>
-      {/* Mobile top bar */}
-      <div className="md:hidden sticky top-0 z-40 flex items-center justify-between gap-3 bg-(--admin-surface) border-b border-(--admin-line)/50 px-4 py-3">
-        <p className="text-lg font-bold bg-gradient-to-r from-(--admin-brand-from) to-(--admin-brand-to) bg-clip-text text-transparent">Yog Sakshi Admin</p>
-        <button
-          type="button"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-expanded={menuOpen}
-          aria-controls="admin-mobile-nav"
-          className={cx('inline-flex items-center gap-2 rounded-lg border border-(--admin-line) px-3 py-2 text-sm text-(--admin-body) cursor-pointer', focusRing)}
-        >
-          {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />} Menu
-        </button>
-      </div>
-      {menuOpen && (
-        <div id="admin-mobile-nav" className="md:hidden fixed inset-x-0 top-[57px] bottom-0 z-40 flex flex-col bg-(--admin-surface) overflow-y-auto">
-          {nav}
-          {footer}
-        </div>
-      )}
 
-      {/* Desktop sidebar */}
-      <aside className="hidden md:flex w-64 shrink-0 bg-(--admin-surface) border-r border-(--admin-line)/50 flex-col h-screen sticky top-0">
-        <div className="p-6 border-b border-(--admin-line)/50">
-          <p className="text-xl font-bold bg-gradient-to-r from-(--admin-brand-from) to-(--admin-brand-to) bg-clip-text text-transparent">Yog Sakshi Admin</p>
-        </div>
-        {nav}
-        {footer}
+      {/* Desktop sidebar (portal .side) */}
+      <aside className="ys-side">
+        <img className="wordmark" src={logoWhiteUrl} alt="Yog Sakshi Studio" />
+        <nav className="ys-nav" aria-label="Admin">
+          {navLinks()}
+        </nav>
+        <div className="foot">{me}</div>
       </aside>
 
-      <div id="admin-main" className="relative flex-1 min-w-0 flex flex-col md:h-screen md:overflow-y-auto" tabIndex={-1}>
-        <BackendBanner />
-        <SessionBanner minutesLeft={minutesLeft} />
+      <div id="admin-main" className="ys-main" tabIndex={-1}>
+        {/* Phone top bar (portal .mbar) */}
+        <div className="ys-mbar">
+          <img src={logoUrl} alt="Yog Sakshi Studio" />
+          <span className="sp" />
+          <button type="button" className="ys-avatar" onClick={() => setMenuOpen(true)} aria-label="Menu" aria-haspopup="dialog" aria-expanded={menuOpen}>
+            {initials(admin?.name?.trim() || admin?.email || 'Admin')}
+          </button>
+        </div>
+
+        <div className="ys-banners">
+          <BackendBanner />
+          <SessionBanner minutesLeft={minutesLeft} />
+        </div>
+
         <Suspense fallback={<RouteSkeleton />}>
           <Outlet />
         </Suspense>
       </div>
+
+      {/* Phone bottom nav (portal .bnav) */}
+      <nav className="ys-bnav" aria-label="Quick links">
+        {BNAV.map((p) => {
+          const item = NAV.find((n) => n.path === p)!;
+          const Icon = item.icon;
+          const active = isActive(item);
+          return (
+            <Link key={p} to={p} className={cx(active && 'on')} aria-current={active ? 'page' : undefined}>
+              <Icon {...ICON} />
+              <span>{item.short ?? item.name}</span>
+              {badge(navBadge(item), 'new')}
+            </Link>
+          );
+        })}
+        <button type="button" onClick={() => setMenuOpen(true)} aria-haspopup="dialog" aria-expanded={menuOpen}>
+          <MoreHorizontal {...ICON} />
+          <span>More</span>
+          {badge(moreBadge ? String(moreBadge) : '', 'waiting')}
+        </button>
+      </nav>
+
+      <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} label="Menu">
+        {me}
+        <nav className="ys-nav" aria-label="Admin">
+          {navLinks()}
+        </nav>
+      </Sheet>
     </div>
   );
 }
 
 function RouteSkeleton() {
   return (
-    <div className="p-6 space-y-4" role="status" aria-label="Loading">
-      <Skeleton className="h-7 w-56" />
+    <div className="space-y-4 px-4 py-6 md:px-9" role="status" aria-label="Loading">
+      <Skeleton className="h-8 w-56" />
       <Skeleton className="h-4 w-80" />
       <Skeleton className="h-40 w-full" />
     </div>
-  );
-}
-
-function ThemeToggle() {
-  const { theme, setTheme } = useAdminTheme();
-  const next = theme === 'dark' ? 'light' : 'dark';
-  return (
-    <button
-      type="button"
-      onClick={() => setTheme(next)}
-      aria-pressed={theme === 'light'}
-      className={cx(
-        'flex items-center gap-3 w-full px-3 md:px-4 py-2.5 text-sm font-medium text-(--admin-muted) rounded-lg hover:bg-(--admin-hover) hover:text-(--admin-fg) transition-colors border border-transparent hover:border-(--admin-line)/50 cursor-pointer',
-        focusRing,
-      )}
-    >
-      {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-      {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-    </button>
   );
 }

@@ -119,8 +119,8 @@ export default function AdminPopupBanner() {
                       ['offer', 'Only while an offer is on', `Also needs the offer in Pricing & Offers to be on (it is ${offerLive ? 'ON' : 'OFF'} right now).`],
                     ] as const
                   ).map(([v, label, desc]) => (
-                    <label key={v} className={cx('flex gap-3 rounded-lg border p-3 cursor-pointer', form.showWith === v ? 'border-emerald-500/50 bg-emerald-600/10' : 'border-(--admin-line)')}>
-                      <input type="radio" name="popup-show-with" className="mt-0.5 shrink-0 accent-emerald-500" checked={form.showWith === v} onChange={() => set({ showWith: v })} />
+                    <label key={v} className={cx('flex gap-3 rounded-lg border p-3 cursor-pointer', form.showWith === v ? 'border-(--ink) bg-(--surface-2)' : 'border-(--admin-line)')}>
+                      <input type="radio" name="popup-show-with" className="mt-0.5 shrink-0" checked={form.showWith === v} onChange={() => set({ showWith: v })} />
                       <span>
                         <span className="block text-sm font-medium text-(--admin-fg)">{label}</span>
                         <span className="block text-xs text-(--admin-subtle)">{desc}</span>
@@ -213,7 +213,7 @@ export default function AdminPopupBanner() {
                     type="button"
                     aria-pressed={device === d}
                     onClick={() => setDevice(d)}
-                    className={cx('inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs cursor-pointer', device === d ? 'bg-emerald-600/15 text-(--admin-accent)' : 'text-(--admin-muted) hover:bg-(--admin-hover)')}
+                    className="ys-seg px-2.5! py-1! text-xs!"
                   >
                     <Icon size={13} aria-hidden="true" /> {label}
                   </button>

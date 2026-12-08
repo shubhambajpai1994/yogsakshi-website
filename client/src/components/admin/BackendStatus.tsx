@@ -15,24 +15,16 @@ export function BackendBanner() {
   const down = status.state === 'unreachable' || status.state === 'not-configured';
   const title = demo ? 'Preview build.' : status.state === 'not-configured' ? 'Backend not connected.' : down ? 'Backend not reachable.' : 'Backend problem.';
   return (
-    <div
-      role={demo ? 'status' : 'alert'}
-      className={cx(
-        'border-b px-4 sm:px-6 py-3 text-sm',
-        demo ? 'border-sky-500/30 bg-sky-500/10 text-(--admin-info)' : down ? 'border-red-500/30 bg-red-500/10 text-(--admin-danger)' : 'border-amber-500/30 bg-amber-500/10 text-(--admin-warning)',
+    <div role={demo ? 'status' : 'alert'} className={cx('ys-banner flex-wrap items-center', demo ? 'info' : down ? 'bad' : '')}>
+      {down ? <WifiOff aria-hidden="true" /> : <AlertTriangle aria-hidden="true" />}
+      <p className="min-w-0 flex-1">
+        <strong>{title}</strong> {status.message}
+      </p>
+      {!demo && (
+        <button type="button" className={cx(btnSecondary, 'sm')} onClick={() => void recheck()} disabled={checking}>
+          {checking ? <Spinner size={14} /> : <RefreshCw size={14} aria-hidden="true" />} Check again
+        </button>
       )}
-    >
-      <div className="flex flex-wrap items-center gap-3">
-        {down ? <WifiOff size={18} aria-hidden="true" /> : <AlertTriangle size={18} aria-hidden="true" />}
-        <p className="min-w-0 flex-1">
-          <strong className="font-semibold">{title}</strong> {status.message}
-        </p>
-        {!demo && (
-          <button type="button" className={cx(btnSecondary, 'py-1.5')} onClick={() => void recheck()} disabled={checking}>
-            {checking ? <Spinner size={14} /> : <RefreshCw size={14} aria-hidden="true" />} Check again
-          </button>
-        )}
-      </div>
     </div>
   );
 }
@@ -96,9 +88,9 @@ export function useSessionCountdown(onExpired: () => void): number | null {
 export function SessionBanner({ minutesLeft }: { minutesLeft: number | null }) {
   if (minutesLeft === null || minutesLeft > 10 || minutesLeft <= 0) return null;
   return (
-    <div role="status" className="border-b border-amber-500/30 bg-amber-500/10 px-4 sm:px-6 py-2.5 text-sm text-(--admin-warning)">
-      <p className="flex items-center gap-2">
-        <Clock size={16} aria-hidden="true" />
+    <div role="status" className="ys-banner items-center">
+      <Clock aria-hidden="true" />
+      <p className="min-w-0 flex-1">
         Your admin session ends in {minutesLeft} minute{minutesLeft === 1 ? '' : 's'}. Save your work now; you will need to sign in again afterwards.
       </p>
     </div>

@@ -39,7 +39,7 @@ export default function AdminTestimonials() {
 
   return (
     <AdminPage title="Testimonials Dashboard" subtitle="Customer reviews, the Instagram feed and the video gallery.">
-      <div role="tablist" aria-label="Sections" className="mb-6 flex flex-wrap gap-2 border-b border-(--admin-line)/50">
+      <div role="tablist" aria-label="Sections" className="ys-segs mb-6">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -55,10 +55,7 @@ export default function AdminTestimonials() {
               if (e.key === 'ArrowLeft') setTab(TABS[(i + TABS.length - 1) % TABS.length].id);
             }}
             tabIndex={tab === t.id ? 0 : -1}
-            className={cx(
-              '-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer',
-              tab === t.id ? 'border-emerald-500 text-(--admin-accent)' : 'border-transparent text-(--admin-muted) hover:text-(--admin-fg)',
-            )}
+            className="ys-seg"
           >
             {t.label}
           </button>
@@ -162,7 +159,7 @@ function TestimonialsPanel() {
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 rounded-xl border border-(--admin-line)/30 bg-(--admin-raised) p-4">
-          <div className="w-10 h-10 bg-emerald-600/20 rounded-lg flex items-center justify-center">
+          <div className="w-10 h-10 bg-(--sage-soft) text-(--sage) rounded-xl flex items-center justify-center">
             <span className="text-(--admin-accent) text-lg font-bold">{live.length}</span>
           </div>
           <div>
@@ -190,10 +187,7 @@ function TestimonialsPanel() {
             type="button"
             aria-pressed={view === v}
             onClick={() => setView(v)}
-            className={cx(
-              'px-4 py-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer',
-              view === v ? 'bg-emerald-600/15 text-(--admin-accent) border-emerald-500/40' : 'bg-(--admin-surface) text-(--admin-muted) border-(--admin-line) hover:text-(--admin-fg)',
-            )}
+            className="ys-seg"
           >
             {label}
           </button>

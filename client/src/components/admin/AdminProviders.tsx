@@ -1,6 +1,6 @@
 /**
- * Admin shell services: theme, toasts, confirm dialogs and the unsaved-changes
- * guard. OWNER: Admin-frontend dev.
+ * Admin shell services: the studio-portal look (<html data-admin-ui>), toasts,
+ * confirm dialogs and the unsaved-changes guard. OWNER: Admin-frontend dev.
  *
  *   const toast = useToast();      toast.success('Saved')
  *   const confirm = useConfirm();  if (await confirm({ title, message, tone: 'danger' })) …
@@ -13,56 +13,42 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
 import { ROUTER_BASENAME } from '@/config';
 import { Modal } from './ui';
-import { btnDanger, btnPrimary, btnSecondary, cx, iconBtn } from './styles';
+import { btnDanger, btnPrimary, btnSecondary, cx } from './styles';
 
 /* ------------------------------------------------------------------------ */
-/* Theme                                                                     */
+/* Look                                                                      */
 /* ------------------------------------------------------------------------ */
 
-export type AdminTheme = 'dark' | 'light';
-const THEME_KEY = 'yogsakshi-admin-theme';
-
-function readTheme(): AdminTheme {
-  try {
-    return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
-}
-
-const ThemeContext = createContext<{ theme: AdminTheme; setTheme: (t: AdminTheme) => void }>({ theme: 'dark', setTheme: () => {} });
-
+/**
+ * Turns on the studio-portal design system (./admin.css) for as long as the admin is mounted:
+ * <html data-admin-ui="portal">. One light theme, like the portal (the old dark/light toggle is gone).
+ * Public pages never get the attribute, so nothing there changes.
+ */
 export function AdminThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<AdminTheme>(readTheme);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = document.documentElement;
-    el.dataset.adminTheme = theme;
-    return () => {
-      delete el.dataset.adminTheme;
-    };
-  }, [theme]);
-  const setTheme = useCallback((t: AdminTheme) => {
-    setThemeState(t);
+    el.dataset.adminUi = 'portal';
     try {
-      localStorage.setItem(THEME_KEY, t);
+      localStorage.removeItem('yogsakshi-admin-theme'); // old dark/light preference
     } catch {
       /* private mode */
     }
+    return () => {
+      delete el.dataset.adminUi;
+    };
   }, []);
-  const value = useMemo(() => ({ theme, setTheme }), [theme, setTheme]);
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return <>{children}</>;
 }
-
-export const useAdminTheme = () => useContext(ThemeContext);
 
 /* ------------------------------------------------------------------------ */
 /* Toasts                                                                    */
@@ -104,28 +90,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     }),
     [push],
   );
-  const icon = { success: CheckCircle2, error: XCircle, info: Info, warning: AlertTriangle };
-  const tone = {
-    success: 'border-emerald-500/40 text-(--admin-accent-soft)',
-    error: 'border-red-500/40 text-(--admin-danger)',
-    info: 'border-sky-500/40 text-(--admin-info)',
-    warning: 'border-amber-500/40 text-(--admin-warning)',
-  };
+  // Portal toast: ink pill at the bottom centre (clay for errors), check / alert icon.
+  const icon = { success: CheckCircle2, error: AlertTriangle, info: Info, warning: AlertTriangle };
+  const tone = { success: 'ok', error: 'bad', info: 'info', warning: 'warn' };
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] flex flex-col items-center gap-2 p-4 sm:items-end" aria-live="polite" role="status">
+      <div className="ys-toasts" aria-live="polite" role="status">
         {items.map((t) => {
           const Icon = icon[t.kind];
           return (
-            <div
-              key={t.id}
-              role={t.kind === 'error' ? 'alert' : undefined}
-              className={cx('pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-xl border bg-(--admin-raised) p-3.5 text-sm shadow-2xl', tone[t.kind])}
-            >
-              <Icon size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-              <div className="min-w-0 flex-1 text-(--admin-text)">{t.message}</div>
-              <button type="button" className={cx(iconBtn, 'p-1 -m-1')} onClick={() => dismiss(t.id)} aria-label="Dismiss message">
+            <div key={t.id} role={t.kind === 'error' ? 'alert' : undefined} className={cx('ys-toast', tone[t.kind])}>
+              <Icon aria-hidden="true" />
+              <div className="msg">{t.message}</div>
+              <button type="button" onClick={() => dismiss(t.id)} aria-label="Dismiss message">
                 <X size={15} aria-hidden="true" />
               </button>
             </div>
@@ -219,7 +197,8 @@ function isPlainLeftClick(e: MouseEvent): boolean {
   return !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 }
 
-export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
+/** `onDirtyChange`: told whenever the screen gets / loses unsaved changes (the portal frame forwards it to the portal). */
+export function UnsavedChangesProvider({ children, onDirtyChange }: { children: ReactNode; onDirtyChange?: (dirty: boolean) => void }) {
   const flags = useRef(new Set<string>());
   const [, force] = useState(0);
   const navigateRaw = useNavigate();
@@ -254,6 +233,12 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
   );
 
   const dirtyNow = flags.current.size > 0;
+
+  const onDirtyRef = useRef(onDirtyChange);
+  onDirtyRef.current = onDirtyChange;
+  useEffect(() => {
+    onDirtyRef.current?.(dirtyNow);
+  }, [dirtyNow]);
 
   // Tab close / reload
   useEffect(() => {

@@ -74,6 +74,34 @@ export type AdminSummaryX = AdminSummary & {
 /** Enquiry with optional admin note (if the backend stores one). */
 export type EnquiryX = Enquiry & { note?: string; status: EnquiryStatus | string; source?: string };
 
+/** Lead from the offer landing page (offer.yogsakshi.com). */
+export type LeadStatus = 'new' | 'checkout' | 'paid' | 'contacted' | 'qualified' | 'converted' | 'lost';
+export type LeadSignal = { status: 'sent' | 'off' | 'error' | string; at: string; error: string };
+export type Lead = {
+  _id: string;
+  status: LeadStatus;
+  source: 'callback' | 'plan' | 'demo' | string;
+  name: string;
+  phone: string;
+  email: string;
+  plan: string;
+  planTitle: string;
+  batch: string;
+  valuePaise: number | null;
+  orderId: string;
+  paymentId: string;
+  bookingId: string;
+  paidAt: string;
+  utm: { source: string; medium: string; campaign: string; content: string; term: string };
+  fromMetaAd: boolean;
+  signals: Partial<Record<'Lead' | 'InitiateCheckout' | 'Purchase' | 'QualifiedLead', LeadSignal>>;
+  notes: string;
+  visits: number;
+  createdAt: string;
+  updatedAt: string;
+};
+export type LeadList = Paginated<Lead> & { counts: Record<string, number>; meta: { connected: boolean; testMode: boolean } };
+
 /** Booking with optional fields the Apps Script backend may add. */
 export type BookingX = Booking & {
   source?: string;
@@ -180,6 +208,16 @@ export const adminApi = {
     update: (id: string, body: { status?: string; note?: string }) =>
       apiFetch<EnquiryX>(`/enquiries/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body }),
     remove: (id: string) => apiFetch<OkResponse>(`/enquiries/${encodeURIComponent(id)}`, { ...auth, method: 'DELETE' }),
+  },
+
+  leads: {
+    list: (query: { status?: string; q?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiFetch<LeadList>('/leads', { ...auth, query, signal }),
+    update: (id: string, body: { status?: string; notes?: string; valuePaise?: number }) =>
+      apiFetch<Lead>(`/leads/${encodeURIComponent(id)}`, { ...auth, method: 'PATCH', body }),
+    resend: (id: string, event: 'Lead' | 'QualifiedLead' | 'Purchase') =>
+      apiFetch<Lead>(`/leads/${encodeURIComponent(id)}/signal`, { ...auth, method: 'POST', body: { event } }),
+    remove: (id: string) => apiFetch<OkResponse>(`/leads/${encodeURIComponent(id)}`, { ...auth, method: 'DELETE' }),
   },
 
   schedule: {

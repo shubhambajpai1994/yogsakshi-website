@@ -22,6 +22,7 @@ Wire types live in **`shared/types.ts`**. If this doc and `shared/types.ts` disa
 | `npm run build:demo` | `VITE_DEMO=1 vite build`, base `./` → `client/dist-demo` (static preview; API answered in-browser by `src/demo/demoTransport.ts`) |
 | `npm run typecheck` / `npm test` | all workspaces (`--if-present`); `npm test` = backend-gas tests |
 | `npm run fetch-assets` | download `/images/*`, fonts, favicons listed in `scripts/asset-manifest.json` into `client/public/` |
+| `npm run sync-portal` | re-pull the studio team portal (github.com/queriesyogsakshi-oss/yogsakshi-portal) byte-for-byte into `client/portal-upstream/` and check the website add-on patch (fails loudly if an anchor moved); `-- --check` compares, `-- --verify-dist` checks that a build's `dist/portal/` = upstream + add-on |
 
 - **Runtime config**: `client/public/config.js` → `window.__YS_CONFIG__ = { apiUrl, whatsapp }`, loaded by a plain
   `<script src="%BASE_URL%config.js?v=<build id>">` before the bundle; read by `client/src/config.ts`
@@ -69,8 +70,11 @@ yogsakshi/
 └─ client/                 Vite (rolldown-vite 7.3) + React 19.2.3 + React Router 7.12 + TS + Tailwind 4.1.18
    ├─ index.html           loads %BASE_URL%config.js before the bundle
    ├─ vite.config.ts       base per mode, aliases @ → src, @shared → ../shared, /exec proxy, plugins below
-   ├─ vite/                liveAssetFallback.ts, mockApi.ts (+ mockRoutes.ts), staticSite.ts (Pages/SEO build steps)
+   ├─ vite/                liveAssetFallback.ts, mockApi.ts (+ mockRoutes.ts), staticSite.ts (Pages/SEO build steps),
+   │                       portal.ts (serves / builds <base>portal/ = portal-upstream + portal-addon)
    ├─ public/              config.js (runtime config), static assets (images, Edensor-FREE.otf, favicons)
+   ├─ portal-upstream/     studio team portal, byte-for-byte copy of its repo (`npm run sync-portal`; never edited here)
+   ├─ portal-addon/        website.js (Website tabs + single sign-on inside the portal), compose.mjs (3-hook patch), tests
    └─ src/
       ├─ main.tsx, App.tsx (route table, all pages lazy), config.ts (runtime config), index.css
       ├─ lib/              api.ts (transport + public fetchers), adminApi.ts, fallbackData.ts, basePath.ts, asset.ts, format.ts
@@ -151,6 +155,7 @@ Rate limit: 30 POSTs / 15 min / IP on `/payment/*` and `/bookings*` (webhook exe
 | Method & path | Auth | Request | Response | Errors |
 |---|---|---|---|---|
 | POST `/auth/login` | none (10/15 min/IP) | `LoginRequest` | `LoginResponse {token, expiresAt, admin}` (JWT HS256, 7d, payload `{sub, email, role:'admin'}`) | 401 `UNAUTHORIZED` "Invalid email or password" (same message for both cases) |
+| POST `/auth/portal` | none (10 failures/15 min per portal token, 60 overall) | `{portalToken}` (the studio portal's session token) | `LoginResponse` (same session as `/auth/login`; `admin.name` = studio user's name) | 400 `VALIDATION`; 401 `UNAUTHORIZED` portal session ended; 403 `FORBIDDEN` portal role ≠ Admin; 502 `PORTAL_UNREACHABLE`; 503 `SETUP_REQUIRED`; 429 `RATE_LIMITED`. Checks the token with the portal's Apps Script (`PORTAL_API_URL`, `{fn:'apiInit'}`); see docs/portal-integration.md §3 |
 | GET `/auth/me` | admin | none | `MeResponse` | 401 |
 | GET `/admin/summary` | admin | none | `AdminSummary` | |
 
@@ -264,6 +269,13 @@ Agreed amount: `create-agreed-order {amountPaise}` (≥ 199900, integer, whole r
 - **Time**: store UTC Dates; business dates (joining date, booking filters `from/to`, receipt date, CSV) are **IST** (`Asia/Kolkata`); batch times are IST labels ("6:00 AM"). `todayIST()` for `min` on the date input.
 - **Data fetching (client)**: **no React Query.** Global content via `useSiteContent()` (`useText/useSection/useImage/useOffer`); per-page data via `useApi(fetcher, deps)` (`client/src/hooks/useApi.ts`); mutations call `api.*` / `adminApi.*` directly in handlers, then `reload()`/`setData()`. Admin pages that change site content call `useSiteContent().refresh()` afterwards.
 - **Routing**: route table in `App.tsx` (Team Lead). Every page is `React.lazy`. Import from `react-router` (v7), not `react-router-dom`. SEO exactly like live (no react-helmet): `shared/seo.ts` holds the route→title/description/canonical/robots map; the build writes per-route HTML with canonical/og/robots tags (`client/vite/staticSite.ts`, no server); client `<SeoHead/>` sets `document.title` + meta description on navigation; pages that need their own title call `useDocumentTitle(title)` from `@/components/SeoHead`. Unknown paths render an empty `<main>` (no 404 page, as on live); `/yoga/:slug` → `/classes`. Admin redirects as on live: `/admin/pages`, `/admin/hero-images` → `/admin/pages/home`; `/admin/instagram`, `/admin/video-gallery` → `/admin/testimonials` (those editors live inside the Pages and Testimonials screens).
+- **Admin routes** (`/admin/*`, `AdminLayout`): `/admin` (dashboard), `/admin/bookings`, `/admin/leads`, `/admin/enquiries`,
+  `/admin/testimonials`, `/admin/schedule`, `/admin/pricing`, `/admin/coupons`, `/admin/pages/:page`, `/admin/faqs`, `/admin/blog`,
+  `/admin/popup-banner`, `/admin/guide`. The admin is shown **inside the studio portal** (`<base>portal/`, "Website" nav group,
+  portal role Admin) as a same-origin frame in embed mode (`?embed=1`); opened directly, `/admin/<screen>` redirects to the
+  matching portal tab, and `/admin?standalone=1` (and the demo build) shows the standalone admin. Modes, messages and single
+  sign-on: `client/src/components/admin/portalBridge.ts`, `docs/portal-integration.md`. Look: the portal's design system
+  (`client/src/components/admin/admin.css`, scoped to `<html data-admin-ui>`).
 - **Imports**: `@/…` (client src) and `@shared/…`. The server uses relative imports plus `@shared/…`.
 - **Express 5**: wildcard routes are `'/*splat'`, and `req.query` is read-only (parse it into a new object).
 - **Styling**: Tailwind **v4.1.18** (CSS-first, `@import "tailwindcss"` + `@theme` in `client/src/index.css`, no tailwind.config). Copy the live arbitrary-value class strings verbatim from `docs/_spec/*` (they rely on v4 scales like `z-60`, `pt-45`, `wrap-anywhere`, `/8` opacity). Named colour tokens (`text-olive`, `bg-cream`…) exist for new/admin code only. `font-lato` is intentionally NOT defined (live parity: it renders the system font); real Lato is `font-family-lato`. Display font `font-family-edensor` = `"Edensor", serif`. Live CSS keyframes/`delay-*` classes are already in index.css; component-local `<style>` blocks (Authentic section, ContactSection) go inside those components as on live. Build output mirrors live chunking (rolldown-runtime, vendor-react, vendor-motion, vendor-icons).

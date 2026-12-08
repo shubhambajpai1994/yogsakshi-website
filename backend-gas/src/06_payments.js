@@ -569,6 +569,7 @@ function reconcileRun_() {
         if (!r.duplicate) {
           booked++;
           sendBookingEmails_(r.booking);
+          if (o.kind === 'offer') offerAfterPaid_(o, r.booking); // 12_leads.js: lead → paid + Meta Purchase
         }
       } else {
         withLock_(function () {

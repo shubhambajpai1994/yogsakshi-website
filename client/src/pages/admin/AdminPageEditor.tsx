@@ -54,17 +54,14 @@ export default function AdminPageEditor() {
 
   return (
     <AdminPage title="Pages" subtitle="Photos, text, Google titles and contact details for each page. Nothing goes live until you save." wide>
-      <nav aria-label="Pages" className="mb-6 flex flex-wrap gap-2">
+      <nav aria-label="Pages" className="ys-segs mb-6">
         {CONTENT_PAGE_KEYS.map((p) => (
           <button
             key={p}
             type="button"
             aria-current={p === page ? 'page' : undefined}
             onClick={() => p !== page && go(`/admin/pages/${p}`)}
-            className={cx(
-              'px-3 py-2 text-sm font-medium rounded-lg border transition-colors cursor-pointer',
-              p === page ? 'bg-emerald-600/15 text-(--admin-accent) border-emerald-500/40' : 'bg-(--admin-surface) text-(--admin-muted) border-(--admin-line) hover:text-(--admin-fg)',
-            )}
+            className={cx('ys-seg', p === page && 'on')}
           >
             {PAGE_LABELS[p]}
           </button>
@@ -431,7 +428,7 @@ function SlotEditor({
             value={h.alt}
             maxLength={220}
             onChange={(e) => setHero({ alt: e.target.value })}
-            className="w-full min-w-0 px-3 py-2.5 bg-(--admin-surface) border border-(--admin-line) rounded-lg text-(--admin-text) text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30"
+            className="ys-input"
             placeholder={slot.defaultAlt}
           />
           {errors[`slot.${slot.id}.alt`] && <span className="mt-1 block text-xs text-(--admin-danger)">{errors[`slot.${slot.id}.alt`]}</span>}

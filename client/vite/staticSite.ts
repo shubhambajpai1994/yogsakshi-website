@@ -24,6 +24,9 @@ export interface StaticSiteOptions {
 
 const INDEXABLE_ROUTES = ['/', '/about', '/classes', '/blog', '/contact-us', '/faqs', '/checkout', '/terms'];
 const EXTRA_ROUTES = ['/pay-agreed-amount']; // noindex, but deep links should still get a 200 page
+/** Never in the sitemap, disallowed in robots.txt: the admin and the studio team portal (<base>portal/, vite/portal.ts). */
+const PRIVATE_PREFIXES = ['/admin', '/portal/'];
+const isPrivate = (route: string) => PRIVATE_PREFIXES.some((p) => route === p.replace(/\/$/, '') || route.startsWith(p.endsWith('/') ? p : `${p}/`));
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -97,7 +100,7 @@ export function staticSite(opts: StaticSiteOptions): Plugin {
 
       const today = new Date().toISOString().slice(0, 10);
       const urls = [
-        ...INDEXABLE_ROUTES.map((r) => ({ loc: r === '/' ? `${siteUrl}/` : siteUrl + r, lastmod: today })),
+        ...INDEXABLE_ROUTES.filter((r) => !isPrivate(r)).map((r) => ({ loc: r === '/' ? `${siteUrl}/` : siteUrl + r, lastmod: today })),
         ...posts.map((p) => ({ loc: `${siteUrl}/blog/${encodeURIComponent(p._id)}`, lastmod: (p.updatedAt || p.createdAt || today).slice(0, 10) })),
       ];
       write(
@@ -106,7 +109,8 @@ export function staticSite(opts: StaticSiteOptions): Plugin {
           .map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`)
           .join('\n')}\n</urlset>\n`,
       );
-      write('robots.txt', `User-agent: *\nAllow: /\nDisallow: ${base}admin\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+      const disallow = PRIVATE_PREFIXES.map((p) => `Disallow: ${base}${p.slice(1)}\n`).join('');
+      write('robots.txt', `User-agent: *\nAllow: /\n${disallow}\nSitemap: ${siteUrl}/sitemap.xml\n`);
     },
   };
 }

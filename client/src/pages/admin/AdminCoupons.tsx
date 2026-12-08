@@ -342,7 +342,7 @@ function CouponModal({
               ] as const
             ).map(([v, label]) => (
               <label key={v} className="flex items-center gap-2 text-sm text-(--admin-body) cursor-pointer">
-                <input type="radio" name="coupon-kind" className="accent-emerald-500" checked={f.type === v} onChange={() => setF({ ...f, type: v })} />
+                <input type="radio" name="coupon-kind" checked={f.type === v} onChange={() => setF({ ...f, type: v })} />
                 {label}
               </label>
             ))}
@@ -359,7 +359,7 @@ function CouponModal({
           <div className="flex flex-wrap gap-4">
             {PLAN_IDS.map((p) => (
               <label key={p} className="flex items-center gap-2 text-sm text-(--admin-body) cursor-pointer">
-                <input type="checkbox" className="accent-emerald-500" checked={f.appliesTo.includes(p)} onChange={(e) => setF({ ...f, appliesTo: e.target.checked ? [...f.appliesTo, p] : f.appliesTo.filter((x) => x !== p) })} />
+                <input type="checkbox" checked={f.appliesTo.includes(p)} onChange={(e) => setF({ ...f, appliesTo: e.target.checked ? [...f.appliesTo, p] : f.appliesTo.filter((x) => x !== p) })} />
                 {PLAN_TITLE[p]}
               </label>
             ))}
@@ -376,7 +376,7 @@ function CouponModal({
           <Toggle id="coupon-active" label="Active" checked={f.active} onChange={(v) => setF({ ...f, active: v })} description={f.active ? 'On: customers can use this code.' : 'Off: customers cannot use this code.'} />
         </div>
         {example && (
-          <div aria-live="polite" className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-(--admin-accent-soft)">
+          <div aria-live="polite" className="ys-banner ok block">
             <p className="font-medium">Example {pricesKnown ? "at today's prices" : "at the default prices (today's prices could not be loaded)"}</p>
             <ul className="mt-1 space-y-0.5">
               {example.map((x) => (

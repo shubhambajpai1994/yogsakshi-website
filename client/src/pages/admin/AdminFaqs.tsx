@@ -77,7 +77,7 @@ export default function AdminFaqs() {
       }
     >
       <div className="mb-6 flex items-center gap-3 rounded-xl border border-(--admin-line)/30 bg-(--admin-raised) p-4 max-w-md">
-        <div className="w-10 h-10 bg-emerald-600/20 rounded-lg flex items-center justify-center">
+        <div className="w-10 h-10 bg-(--sage-soft) text-(--sage) rounded-xl flex items-center justify-center">
           <span className="text-(--admin-accent) text-lg font-bold">{faqs.length}</span>
         </div>
         <div>
@@ -115,7 +115,7 @@ export default function AdminFaqs() {
                     </div>
                     <button
                       type="button"
-                      className="min-w-0 flex-1 text-left cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                      className="min-w-0 flex-1 text-left cursor-pointer rounded focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/10"
                       aria-expanded={isOpen}
                       aria-controls={`faq-answer-${f._id}`}
                       onClick={() => setOpen(isOpen ? null : f._id)}

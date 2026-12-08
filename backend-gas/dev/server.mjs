@@ -10,13 +10,16 @@
  *
  * Env: PORT (5000) · ADMIN_EMAIL (admin@yogsakshi.local) · ADMIN_PASSWORD (ChangeMe123!)
  *      ALLOW_MOCK_PAYMENTS (true) · FAKE_RAZORPAY=1 → real Razorpay code path against a fake API
- *      STUDIO_NOTIFY_EMAIL · GAS_VERBOSE=1 (print Logger output)
+ *      STUDIO_NOTIFY_EMAIL · GAS_VERBOSE=1 (print Logger output) · DEV_DATA_DIR (default dev/.data)
  *
  * Dev helpers (not part of the Apps Script contract):
  *   POST /__fake-razorpay/pay {orderId, status?: 'captured'|'authorized'} → checkout handler fields
  *   POST /__dev/run/<setup|checkSetup|reconcilePayments|refreshCache>
  *   GET  /__dev/mail       → emails "sent" so far
  *   GET  /__drive/<fileId> → uploaded files
+ *   POST /__portal/exec    → mock studio portal API (dev/mock-portal.mjs; sign in as admin@studio.test / 1234).
+ *                            It is also this server's PORTAL_API_URL, so POST /auth/portal (single sign-on from
+ *                            the portal) works locally. Env PORTAL_API_URL overrides (then it is not mocked).
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
@@ -25,7 +28,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const dataDir = join(here, '.data');
+const dataDir = process.env.DEV_DATA_DIR || join(here, '.data'); // DEV_DATA_DIR: a separate sandbox (e.g. for automated checks)
 const sheetFile = join(dataDir, 'sheet.json');
 const driveDir = join(dataDir, 'drive');
 
@@ -35,6 +38,7 @@ await import(new URL('../build.mjs', import.meta.url).href);
 
 const { GoogleBackend } = await import('../test/lib/backend.mjs');
 const { createHarness, RZP_KEYS } = await import('../test/harness.mjs');
+const { createMockPortal } = await import('./mock-portal.mjs');
 
 const PORT = Number(process.env.PORT || 5000);
 const fakeRzp = /^(1|true|yes)$/i.test(process.env.FAKE_RAZORPAY || '');
@@ -44,6 +48,7 @@ const props = {
   ALLOW_MOCK_PAYMENTS: process.env.ALLOW_MOCK_PAYMENTS ?? 'true',
   UPLOADS_URL_BASE: `http://localhost:${PORT}/__drive/`,
   DEV_ALLOW_HTTP_LOCALHOST: 'true', // dev upload URLs are http://localhost:…; production stays https-only
+  PORTAL_API_URL: process.env.PORTAL_API_URL || `http://localhost:${PORT}/__portal/exec`,
 };
 if (process.env.STUDIO_NOTIFY_EMAIL) props.STUDIO_NOTIFY_EMAIL = process.env.STUDIO_NOTIFY_EMAIL;
 
@@ -68,6 +73,13 @@ if (fakeRzp) {
 }
 
 const h = createHarness({ backend, allowEscape: true });
+
+// Mock studio portal: answers the browser (POST /__portal/exec) and this backend's /auth/portal check (UrlFetchApp).
+const mockPortal = createMockPortal();
+const mockPortalUrl = `http://localhost:${PORT}/__portal/exec`;
+if (props.PORTAL_API_URL === mockPortalUrl) {
+  backend.fetchRoutes.unshift({ test: (u) => u === mockPortalUrl, handle: (req) => ({ code: 200, body: mockPortal.handleText(String(req.payload || '')) }) });
+}
 
 let saveTimer = null;
 function save() {
@@ -161,6 +173,11 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, out);
       }
       return send(res, 405, 'Method not allowed', 'text/plain');
+    }
+    if (url.pathname === '/__portal/exec' && req.method === 'POST') {
+      const out = mockPortal.handleText(await readBody(req, 5 * 1024 * 1024));
+      log(req, 'mock portal', t0);
+      return send(res, 200, out);
     }
     if (url.pathname === '/__fake-razorpay/pay' && req.method === 'POST') {
       if (!fakeRzp) return send(res, 400, JSON.stringify({ error: 'Start the server with FAKE_RAZORPAY=1' }));

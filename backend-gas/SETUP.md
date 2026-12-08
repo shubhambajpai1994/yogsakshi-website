@@ -47,6 +47,10 @@ These are like passwords. They are stored safely inside your Apps Script project
 | `RAZORPAY_KEY_ID` | From Razorpay (see Part 6). Starts with `rzp_test_` or `rzp_live_` | For online payments |
 | `RAZORPAY_KEY_SECRET` | From Razorpay, shown together with the Key ID | For online payments |
 | `STUDIO_NOTIFY_EMAIL` | Where new booking and enquiry emails should go. If you leave it out, they go to the Google account that owns the Sheet. | Optional |
+| `PORTAL_API_URL` | The **studio portal's** web app address (the `apiUrl` in the portal's `config.js`, ends with `/exec`). The website screens inside the portal use it to check your portal sign-in. Leave it out while the portal keeps its current address (that address is built in). Add it only if the portal's Apps Script ever gets a **new** deployment URL. | Optional |
+| `META_PIXEL_ID` | Your Meta Pixel (dataset) ID, numbers only. Events Manager → Data sources → your Pixel → Settings. Used by the offer landing page (offer.yogsakshi.com). | For Meta ads |
+| `META_CAPI_TOKEN` | A Conversions API access token: Events Manager → your Pixel → Settings → Conversions API → **Generate access token**. Treat it like a password. | For Meta ads |
+| `META_TEST_EVENT_CODE` | Only while testing: the code from Events Manager → **Test events** (like `TEST12345`). Remove it when you are done, or real events show only as tests. | Optional |
 
 4. Click **Save script properties**.
 
@@ -108,7 +112,11 @@ Running **setup** again later is safe. It never duplicates anything and never br
      apiUrl: "https://script.google.com/macros/s/AKfy…/exec",
    ```
 4. Click **Commit changes…** and then **Commit changes**. GitHub republishes the website in a few minutes.
-5. Open your website. The pages should show your content. Open `/admin`, sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+5. Open your website. The pages should show your content.
+6. Open `/portal` (or `/admin`, which takes you there) and sign in to the studio portal with your studio email and PIN.
+   The **Website** group in the menu (portal role **Admin** only) holds the website screens. They sign you in
+   automatically with your portal sign-in. If one of them ever asks for an email and password instead, use
+   `ADMIN_EMAIL` and `ADMIN_PASSWORD` (the message on that screen says why the automatic sign-in did not work).
 
 ---
 
@@ -147,8 +155,8 @@ would have to change `config.js` again.
 
 ## Changing the admin password
 
-Project Settings → Script Properties → edit `ADMIN_PASSWORD` → Save. Everyone who was signed in to the admin
-portal is signed out at once. No new deployment is needed.
+Project Settings → Script Properties → edit `ADMIN_PASSWORD` → Save. Everyone who was signed in to the website
+screens is signed out at once (inside the studio portal they are signed in again automatically). No new deployment is needed.
 
 If you type the wrong password 10 times, sign-in is blocked for 15 minutes for that email.
 
@@ -163,6 +171,7 @@ around and add your own extra columns (for example "Notes"): the website ignores
 |---|---|---|
 | **Bookings** | One row per paid booking | `status` (`confirmed` / `cancelled`), add your own notes columns. Do not change amounts, payment IDs or `id`. |
 | **Orders** | Payment attempts sent to Razorpay | Do not edit. |
+| **Leads** | People from the Meta-ads offer page: call-back requests and offer-page payments, with the ad they came from and which signals Meta received | `notes`. Change the status in the portal (Website → Leads) so Meta gets the signal; editing `status` in the Sheet does not send anything. |
 | **Enquiries** | Contact-form messages | `status` (`new`, `read`, `replied`, `archived`); deleting a row is fine. |
 | **Testimonials** | Client reviews | `author`, `city`, `text`, `image`, `order`. To hide one, use the admin portal (it can be restored). |
 | **Faqs** | Questions and answers | `question`, `answer`, `order`. You can add a row: leave `id` empty, it is filled in automatically. |
@@ -203,6 +212,8 @@ Apps Script choose **refreshCache** and click **Run**, or use "Refresh cache" in
 | "The website database is not set up yet" | Run **setup** again. |
 | Admin sign-in says "Admin login is not set up yet" | Add `ADMIN_EMAIL` and `ADMIN_PASSWORD` (8+ characters) in Script Properties. |
 | Admin sign-in "Too many failed sign-in attempts" | Wait 15 minutes. |
+| The Website screens in the studio portal ask for an email and password | The automatic sign-in did not work. The message says why: "studio portal did not answer" → try again in a minute, and check `PORTAL_API_URL` if the portal got a new address; "role cannot open the website screens" → only the portal role **Admin** can use them; "session could not be used" → sign out of the portal and in again. You can always sign in there with `ADMIN_EMAIL` / `ADMIN_PASSWORD`. |
+| The Website group is missing in the studio portal | It is shown to the portal role **Admin** only. Open the portal on the website's address (`…/yogsakshi-website/portal/`), not the portal's own GitHub address. |
 | A client paid but there is no booking | Wait 10 minutes (the automatic check runs). The admin dashboard shows "paid, details missing" for payments where the browser closed before the client's details were sent; contact the client with the payment ID from Razorpay. |
 | Errors you do not understand | Open the **Log** tab (latest rows at the bottom), and in Apps Script click **Executions** (list icon on the left). |
 | You changed the code but nothing changed | You forgot **Manage deployments → Edit → New version** (see "Updating the code later"). |
@@ -210,3 +221,25 @@ Apps Script choose **refreshCache** and click **Run**, or use "Refresh cache" in
 
 Functions you can run from the Apps Script toolbar: **setup**, **checkSetup**, **refreshCache**, **reconcilePayments**.
 Never run **doGet** or **doPost** by hand; they are for the website.
+
+---
+
+## The Meta-ads offer page (offer.yogsakshi.com)
+
+The offer page is a separate site (its own GitHub repository, `yogsakshi-offer`). It is **not linked from the website**
+and is hidden from Google (`noindex`). It uses this same backend:
+
+* **Leads tab:** every call-back request and every checkout on the page becomes one row per phone number (30 days).
+  You get an email for each new lead.
+* **Offer prices** (₹1,499 / ₹3,999 / ₹5,999, demo ₹299) are fixed in the code (`12_leads.js`), so the website's own
+  prices are never affected. A payment on the page creates a normal booking (source `offer-page`), and you get the usual
+  booking emails.
+* **Signals to Meta** (with `META_PIXEL_ID` and `META_CAPI_TOKEN` set). The browser Pixel and the server send each event with the same ID, so Meta counts it once:
+  * **Lead**: the call-back form.
+  * **InitiateCheckout**: the visitor opens the payment.
+  * **Purchase**: a payment on the page, with the amount.
+  * **QualifiedLead**: you mark the lead "Good lead" in the portal → Website → Leads.
+  * **Purchase**: you mark the lead "Joined" in the portal (for someone who paid on WhatsApp or UPI), with the amount you enter.
+
+  In Meta Ads Manager you can then optimise for Purchase, or create a custom conversion on `QualifiedLead`.
+* Test payments (`ALLOW_MOCK_PAYMENTS`) are never reported to Meta.

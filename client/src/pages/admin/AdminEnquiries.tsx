@@ -47,17 +47,14 @@ export default function AdminEnquiries() {
       }
     >
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label="Show enquiries" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Show enquiries" className="ys-segs">
           {filters.map((f) => (
             <button
               key={f.value}
               type="button"
               aria-pressed={status === f.value}
               onClick={() => setStatus(f.value)}
-              className={cx(
-                'px-4 py-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer',
-                status === f.value ? 'bg-emerald-600/15 text-(--admin-accent) border-emerald-500/40' : 'bg-(--admin-surface) text-(--admin-muted) border-(--admin-line) hover:text-(--admin-fg)',
-              )}
+              className="ys-seg"
             >
               {f.label}
             </button>

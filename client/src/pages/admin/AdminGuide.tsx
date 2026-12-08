@@ -93,34 +93,54 @@ export default function AdminGuide() {
             also see bookings and read the messages visitors send you. Everything is stored in your Google Sheet “Yog Sakshi Website”.
           </p>
           <H3>Signing in</H3>
+          <p>
+            The website screens are part of your <B>studio portal</B>. There is one place to sign in: the portal, with your studio <B>email and PIN</B>.
+          </p>
           <Steps>
             <li>
-              Open <B>your website address followed by /admin</B> in your browser.
+              Open the studio portal (<B>your website address followed by /portal</B>; <B>/admin</B> takes you there too).
             </li>
-            <li>Type your email and password (the ones set in the Apps Script properties).</li>
+            <li>Sign in with your studio email and PIN.</li>
             <li>
-              Press <B>Sign In</B>. You start on the Dashboard.
+              Open any screen in the <B>Website</B> group of the menu. You are signed in to the website screens automatically (only the portal&apos;s{' '}
+              <B>Admin</B> role sees this group).
             </li>
           </Steps>
+          <p>
+            If the website screens ever ask for an email and password instead, the automatic sign-in did not work (the message says why). Use the website admin
+            email and password (the ones set in the Apps Script properties), or sign out of the portal and in again.
+          </p>
           <H3>Signing out</H3>
           <p>
-            Press <B>Sign Out</B> at the bottom of the menu. You are also signed out automatically after <B>6 hours</B>. A yellow bar warns you 10 minutes before, so you
-            can save. Then simply sign in again. If you were in the middle of editing Pages, your unsaved changes are kept in that browser tab (see “How saving works”).
+            Signing out of the portal also signs you out of the website screens. The website screens also sign out by themselves after <B>6 hours</B>; inside the portal
+            they sign you in again automatically. A yellow bar warns you 10 minutes before, so you can save. If you were in the middle of editing Pages, your unsaved
+            changes are kept in that browser tab (see “How saving works”).
           </p>
           <H3>The menu</H3>
-          <p>The menu is on the left. On a phone, press Menu at the top of the screen. It has these screens:</p>
+          <p>
+            The portal menu is on the left (on a phone: the bar at the bottom, and <B>More</B> for the full menu). The <B>Website</B> group has these screens:
+          </p>
           <Bullets>
             <li>
               <B>Dashboard</B>: bookings, revenue, new messages and what's live, at a glance.
             </li>
             <li>
+              <B>Bookings</B>: every paid booking with the client's details, and a CSV download.
+            </li>
+            <li>
+              <B>Leads</B>: people from your Meta ads on the offer page. Call them, then tap <B>Good lead</B> or <B>Joined</B> so Meta learns who your best clients are.
+            </li>
+            <li>
+              <B>Enquiries</B>: messages from the Contact Us form. A red number shows how many are new.
+            </li>
+            <li>
               <B>Testimonials</B>: customer reviews, the Instagram feed and the video gallery.
             </li>
             <li>
-              <B>Class Schedule</B>: class days and batch times.
+              <B>Class schedule</B>: class days and batch times.
             </li>
             <li>
-              <B>Pricing &amp; Offers</B>: plan prices, bonuses and the offer.
+              <B>Pricing &amp; offers</B>: plan prices, bonuses and the offer.
             </li>
             <li>
               <B>Coupons</B>: discount codes customers can type at checkout.
@@ -132,28 +152,18 @@ export default function AdminGuide() {
               <B>FAQs</B>: questions and answers.
             </li>
             <li>
-              <B>Blogs</B>: blog articles.
+              <B>Blog</B>: blog articles.
             </li>
             <li>
-              <B>Popup Banner</B>: the popup visitors see when they open the website.
+              <B>Popup banner</B>: the popup visitors see when they open the website.
             </li>
             <li>
-              <B>Enquiries</B>: messages from the Contact Us form. A green number shows how many are new.
-            </li>
-            <li>
-              <B>Bookings</B>: every paid booking with the client's details, and a CSV download.
-            </li>
-            <li>
-              <B>Help &amp; Guide</B>: this page.
+              <B>Help &amp; guide</B>: this page.
             </li>
           </Bullets>
-          <H3>Light mode and Dark mode</H3>
           <p>
-            At the bottom of the menu, press <B>Light mode</B> or <B>Dark mode</B> to change how the admin panel looks. It does not change your website. This browser
-            remembers your choice.
-          </p>
-          <p>
-            <B>View site</B> at the top of the menu opens your website in a new tab, so the admin panel stays open.
+            <B>View website</B> at the end of the Website group opens your website in a new tab. You can switch between portal screens (Members, Renewals…) and
+            website screens at any time: a website screen you were editing stays as you left it.
           </p>
           <Note>
             <p>If you see a red “Backend not reachable” bar, the Google Sheet backend is not answering. Check your internet, then press Check again. Nothing can be saved until it is back.</p>

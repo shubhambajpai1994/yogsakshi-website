@@ -84,7 +84,7 @@ export function useDragSort(onMove: (from: number, to: number) => void, enabled 
             setDragIndex(null);
             setOverIndex(null);
           },
-          className: cx(dragIndex === index && 'opacity-50', overIndex === index && dragIndex !== null && dragIndex !== index && 'ring-2 ring-emerald-500/60'),
+          className: cx(dragIndex === index && 'opacity-50', overIndex === index && dragIndex !== null && dragIndex !== index && 'ring-2 ring-(--sage)'),
         }
       : { className: '' };
   return { itemProps, dragging: dragIndex !== null };

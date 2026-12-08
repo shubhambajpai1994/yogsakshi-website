@@ -312,7 +312,7 @@ describe('fuzz: every endpoint × malformed / oversized / wrong-type input', { t
       ['POST', '/bookings/export.csv'], ['GET', '/bookings/ID'], ['POST', '/enquiries'], ['GET', '/enquiries'], ['PATCH', '/enquiries/ID'],
       ['DELETE', '/enquiries/ID'], ['GET', '/coupons'], ['POST', '/coupons'], ['PUT', '/coupons/ID'], ['DELETE', '/coupons/ID'], ['GET', '/page-content/home'],
       ['PUT', '/page-content/home'], ['PUT', '/page-content/site'], ['GET', '/content-history'], ['GET', '/content-history/ID'], ['POST', '/content-history/ID/restore'],
-      ['POST', '/auth/login'], ['POST', '/auth/logout'], ['GET', '/auth/me'], ['GET', '/admin/summary'], ['POST', '/admin/refresh-cache'], ['POST', '/uploads'],
+      ['POST', '/auth/login'], ['POST', '/auth/portal'], ['POST', '/auth/logout'], ['GET', '/auth/me'], ['GET', '/admin/summary'], ['POST', '/admin/refresh-cache'], ['POST', '/uploads'],
       ['POST', '/uploads/image'], ['DELETE', '/uploads/image'],
     ];
     const big = 'x'.repeat(200000);

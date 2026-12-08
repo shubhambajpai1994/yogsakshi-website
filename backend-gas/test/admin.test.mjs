@@ -338,7 +338,7 @@ describe('admin bookings: list, filters, stats, CSV, summary', () => {
     const t = h.login();
     createCoupon(h, t, { code: 'LIVE1' });
     createCoupon(h, t, { code: 'OFF1', active: false });
-    createCoupon(h, t, { code: 'FUTURE', startsAt: new Date(Date.now() + DAY).toISOString() });
+    createCoupon(h, t, { code: 'FUTURE', startsAt: new Date(h.backend.now() + DAY).toISOString() }); // harness clock, not the real one
     createCoupon(h, t, { code: 'DONE', maxUses: 1 });
     ok(rzpBook(h, { plan: '1-month', coupon: 'DONE' }).booking, 201); // also a booking today
     const off = ok(h.api('GET', '/pricing-offers', { token: t }));
