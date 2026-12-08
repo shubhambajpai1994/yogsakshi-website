@@ -11,6 +11,6 @@
  * whatsapp      studio WhatsApp number, digits only with country code.
  */
 window.__YS_CONFIG__ = {
-  apiUrl: "",
+  apiUrl: "https://script.google.com/macros/s/AKfycbzD6NKElahG7TIwgKvsaPGGSuGQCCOGPD8EkoY3_Py-sVJBdzt4ao9b4ZKhoHmkrgySgA/exec",
   whatsapp: "917893751525",
 };
