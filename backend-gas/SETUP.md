@@ -102,9 +102,10 @@ Running **setup** again later is safe. It never duplicates anything and never br
 
 1. On GitHub, open the website repository and go to **`client/public/config.js`**.
 2. Click the **pencil icon (Edit)**.
-3. Paste your web app URL between the quotes after `apiUrl:`:
+3. Find the line `apiUrl: "",` and paste your web app URL between the two quotes, so it looks like this
+   (change nothing else in the file):
    ```js
-   window.__YS_CONFIG__ = { apiUrl: "https://script.google.com/macros/s/AKfy…/exec" };
+     apiUrl: "https://script.google.com/macros/s/AKfy…/exec",
    ```
 4. Click **Commit changes…** and then **Commit changes**. GitHub republishes the website in a few minutes.
 5. Open your website. The pages should show your content. Open `/admin`, sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
