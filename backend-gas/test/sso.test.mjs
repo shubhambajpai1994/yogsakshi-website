@@ -8,7 +8,8 @@ import { createHarness, fail, ok, ready } from './helpers.mjs';
 
 const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbytLaUKic1JRqs4Sw4R8Vd6ciq8iYwNNy5yxVjlPpHD4snP9gWZKug4K7XzjSt756p4/exec';
 const USERS = {
-  'admin-token-123': { name: 'Sakshi Dubey', role: 'Admin', trainer: 'Sakshi Dubey' },
+  'admin-token-123': { name: 'Sakshi Dubey', role: 'Admin', trainer: 'Sakshi Dubey', email: 'Studio.Admin@example.com' },
+  'admin-token-noemail': { name: 'Second Admin', role: 'Admin', trainer: '' },
   'trainer-token-456': { name: 'Pulkit Sharma', role: 'Trainer', trainer: 'Pulkit Sharma' },
   'renewals-token-789': { name: 'Riya Malhotra', role: 'Renewals', trainer: '' },
 };
@@ -50,9 +51,10 @@ describe('POST /auth/portal (studio portal single sign-on)', () => {
     assert.match(d.token, /^[a-f0-9]{64}$/);
     assert.ok(Date.parse(d.expiresAt) > Date.now() + 5 * 3600 * 1000);
     assert.equal(d.admin.name, 'Sakshi Dubey');
-    assert.equal(d.admin.email, 'admin@yogsakshi.local');
+    assert.equal(d.admin.email, 'studio.admin@example.com', 'the portal user, not ADMIN_EMAIL');
+    assert.equal(d.admin.via, 'portal');
     assert.deepEqual(JSON.parse(portal.bodies.at(-1)), { fn: 'apiInit', args: ['admin-token-123'] });
-    ok(h.api('GET', '/auth/me', { token: d.token }));
+    assert.equal(ok(h.api('GET', '/auth/me', { token: d.token })).admin.name, 'Sakshi Dubey');
     ok(h.api('GET', '/admin/summary', { token: d.token }));
     ok(h.api('POST', '/faqs', { token: d.token, body: { question: 'Via SSO?', answer: 'Yes' } }), 201);
     ok(h.api('POST', '/auth/logout', { token: d.token }));
@@ -93,11 +95,37 @@ describe('POST /auth/portal (studio portal single sign-on)', () => {
     portal.mode = 'ok';
   });
 
-  test('changing the website admin password ends SSO sessions too (same credential version rule)', () => {
+  test('the website password has nothing to do with portal sign-in: changing it keeps portal sessions working', () => {
     const d = ok(h.api('POST', '/auth/portal', { body: { portalToken: 'admin-token-123' } }));
     h.backend.props.set('ADMIN_PASSWORD', 'A-new-password-99');
-    fail(h.api('GET', '/auth/me', { token: d.token }), 401, 'UNAUTHORIZED');
+    ok(h.api('GET', '/auth/me', { token: d.token }));
     h.backend.props.set('ADMIN_PASSWORD', 'Correct-Horse-42!');
+  });
+
+  test('the portal governs access: role removed or portal sign-out ends the website session (checked every 5 min)', () => {
+    const d = ok(h.api('POST', '/auth/portal', { body: { portalToken: 'admin-token-noemail' } }));
+    assert.equal(d.admin.name, 'Second Admin');
+    ok(h.api('GET', '/admin/summary', { token: d.token }));
+    USERS['admin-token-noemail'].role = 'Trainer';
+    ok(h.api('GET', '/admin/summary', { token: d.token }), undefined, 'still inside the 5-minute window');
+    h.advance(6 * 60 * 1000);
+    fail(h.api('GET', '/admin/summary', { token: d.token }), 401, 'UNAUTHORIZED');
+    USERS['admin-token-noemail'].role = 'Admin';
+    // portal sign-out (token no longer known to the portal)
+    const e = ok(h.api('POST', '/auth/portal', { body: { portalToken: 'admin-token-noemail' } }));
+    const saved = USERS['admin-token-noemail'];
+    delete USERS['admin-token-noemail'];
+    h.advance(6 * 60 * 1000);
+    fail(h.api('GET', '/auth/me', { token: e.token }), 401, 'UNAUTHORIZED');
+    USERS['admin-token-noemail'] = saved;
+  });
+
+  test('portal outage does not sign admins out of the website screens', () => {
+    const d = ok(h.api('POST', '/auth/portal', { body: { portalToken: 'admin-token-123' } }));
+    portal.mode = 'down';
+    h.advance(6 * 60 * 1000);
+    ok(h.api('GET', '/admin/summary', { token: d.token }));
+    portal.mode = 'ok';
   });
 });
 
@@ -114,7 +142,7 @@ describe('POST /auth/portal: rate limits, setup, PORTAL_API_URL', () => {
     ok(h.api('POST', '/auth/portal', { body: { portalToken: 'admin-token-123' } }));
   });
 
-  test('PORTAL_API_URL overrides the default; an invalid one → 503 SETUP_REQUIRED; no admin set up → 503', () => {
+  test('PORTAL_API_URL overrides the default; an invalid one → 503 SETUP_REQUIRED; works without ADMIN_PASSWORD', () => {
     const url = 'https://script.google.com/macros/s/OTHER/exec';
     const h = ready({ mock: true, props: { PORTAL_API_URL: url } });
     const p = fakePortal(h, url);
@@ -122,10 +150,13 @@ describe('POST /auth/portal: rate limits, setup, PORTAL_API_URL', () => {
     assert.equal(p.calls, 1);
     h.backend.props.set('PORTAL_API_URL', 'javascript:alert(1)');
     fail(h.api('POST', '/auth/portal', { body: { portalToken: 'admin-token-other' } }), 503, 'SETUP_REQUIRED');
+    // no website email/password set at all: portal admins still get in (the portal is the user database)
     const h2 = createHarness({ mock: true, props: { ADMIN_EMAIL: '', ADMIN_PASSWORD: '' } });
     h2.setup();
     fakePortal(h2);
-    fail(h2.api('POST', '/auth/portal', { body: { portalToken: 'admin-token-123' } }), 503, 'SETUP_REQUIRED');
+    const t2 = ok(h2.api('POST', '/auth/portal', { body: { portalToken: 'admin-token-123' } })).token;
+    ok(h2.api('POST', '/faqs', { token: t2, body: { question: 'No password set?', answer: 'Still works' } }), 201);
+    fail(h2.api('POST', '/auth/login', { body: { email: 'x@y.z', password: 'whatever1' } }), 503, 'SETUP_REQUIRED');
   });
 
   test('email/password login still works exactly as before', () => {

@@ -38,6 +38,7 @@ const LOGIN_WINDOW_S_ = 900; // 15 min
 const DEFAULT_PORTAL_API_URL_ =
   'https://script.google.com/macros/s/AKfycbytLaUKic1JRqs4Sw4R8Vd6ciq8iYwNNy5yxVjlPpHD4snP9gWZKug4K7XzjSt756p4/exec'; // portal config.js
 const PORTAL_SSO_CACHE_S_ = 300; // a checked portal token is trusted for 5 min (no second call to the portal)
+const PORTAL_RECHECK_S_ = 300; // a portal-signed-in website session asks the portal again every 5 min (role removed / signed out → access ends)
 const PORTAL_MAX_FAILS_ = 10; // per portal token per 15 min
 const PORTAL_MAX_FAILS_GLOBAL_ = 60; // all portal tokens together per 15 min
 const PORTAL_TIMEOUT_NOTE_ = 'Could not reach the studio portal. Please try again in a minute.';

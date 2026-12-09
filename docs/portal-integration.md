@@ -82,7 +82,7 @@ and the Admin's bottom nav (first 4 tabs + More), first tab (Overview), badges a
    dev: `/exec`) `POST /auth/portal {portalToken}` (envelope `{method,path,body}`, `text/plain`).
 2. `backend-gas/src/03_auth.js hPortalLogin_`: asks the **portal's** Apps Script (Script Property `PORTAL_API_URL`, default = the
    URL in the portal's `config.js`) `{fn:'apiInit', args:[token]}`; role must be `Admin` → a normal website admin session
-   (same 6 h token, same credential-version rule: changing `ADMIN_PASSWORD` ends it). 401 ended portal session, 403 other role,
+   (a 6 h "portal session" that does not depend on `ADMIN_EMAIL`/`ADMIN_PASSWORD`; the portal is asked again every 5 min, so a removed Admin role or a portal sign-out ends it, while a portal outage does not). 401 ended portal session, 403 other role,
    502 portal unreachable / odd reply, 503 setup, 429 after 10 failures per token / 60 overall per 15 min. A checked portal token
    is cached 5 min. Tests: `backend-gas/test/sso.test.mjs`.
 3. website.js stores `ys_admin_token`, `ys_admin_expires`, `ys_admin_user` (studio user's name) and `ys_admin_sso=1` — the

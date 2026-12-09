@@ -169,7 +169,8 @@ function portalWhoIs_(portalToken) {
   if (!user || typeof user !== 'object' || typeof user.role !== 'string') {
     throw httpError_(502, 'The studio portal sent an unexpected reply. Please try again in a minute.', 'PORTAL_UNREACHABLE');
   }
-  return { role: user.role, name: typeof user.name === 'string' ? user.name.slice(0, 80) : '' };
+  const em = typeof user.email === 'string' && EMAIL_RE_.test(user.email.trim()) ? user.email.trim().toLowerCase().slice(0, 254) : '';
+  return { role: user.role, name: typeof user.name === 'string' ? user.name.slice(0, 80) : '', email: em };
 }
 
 function hPortalLogin_(req) {
@@ -178,10 +179,7 @@ function hPortalLogin_(req) {
   const portalToken = vStr_(issues, body, 'portalToken', { required: true, max: 512, raw: true, label: 'portalToken' });
   if (portalToken && (portalToken.length < 8 || !/^[\x21-\x7e]+$/.test(portalToken))) issue_(issues, 'portalToken', 'portalToken is not a portal session token');
   finish_(issues);
-  const cfg = adminConfig_();
-  if (!cfg.email || cfg.password.length < 8) {
-    throw httpError_(503, 'Admin login is not set up yet. Add ADMIN_EMAIL and ADMIN_PASSWORD (8+ characters) in Script Properties.', 'SETUP_REQUIRED');
-  }
+  // The studio portal's own user list decides who is an admin: no ADMIN_EMAIL / ADMIN_PASSWORD needed here.
   const rk = rateKey_('portal', portalToken);
   if (readCounter_(rk, LOGIN_WINDOW_S_) >= PORTAL_MAX_FAILS_ || readCounter_('portal:all', LOGIN_WINDOW_S_) >= PORTAL_MAX_FAILS_GLOBAL_) {
     throw httpError_(429, 'Too many failed studio sign-ins. Please wait 15 minutes and try again.', 'RATE_LIMITED');
@@ -216,7 +214,54 @@ function hPortalLogin_(req) {
     logEvent_('warn', 'auth', 'Studio portal sign-in refused (role)', { role: String(who.role).slice(0, 30) });
     throw httpError_(403, 'Only studio admins can open the website screens.', 'FORBIDDEN');
   }
-  return { status: 200, data: issueSession_(cfg, who.name || null) };
+  return { status: 200, data: issuePortalSession_(portalToken, who) };
+}
+
+/**
+ * Website session for a portal admin. It follows the portal: the portal is asked again every
+ * PORTAL_RECHECK_S_ seconds (requireAdmin_), so removing the Admin role or signing out of the
+ * portal ends website access too. A portal outage does not sign anyone out.
+ */
+function issuePortalSession_(portalToken, who) {
+  const token = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+  const now = Date.now();
+  const expiresAt = new Date(now + TOKEN_TTL_S_ * 1000).toISOString();
+  const email = who.email || '';
+  const session = { kind: 'portal', email: email || 'portal-admin', name: who.name || '', exp: now + TOKEN_TTL_S_ * 1000, pt: portalToken, chk: now + PORTAL_RECHECK_S_ * 1000 };
+  cache_().put('tok:' + sha256Hex_(token), JSON.stringify(session), TOKEN_TTL_S_);
+  const admin = adminUser_(email, null);
+  admin.name = who.name || DEFAULT_ADMIN_NAME_;
+  admin.via = 'portal';
+  return { token: token, expiresAt: expiresAt, admin: admin };
+}
+
+/** Re-checks a portal session with the portal (inside requireAdmin_). Throws 401 when the portal says no. */
+function recheckPortalSession_(tok, session) {
+  if (Date.now() < (session.chk || 0)) return session;
+  let who = null;
+  try {
+    who = portalWhoIs_(session.pt);
+  } catch (e) {
+    if (e && (e.status === 401 || e.status === 403)) {
+      cache_().remove('tok:' + sha256Hex_(tok));
+      throw httpError_(401, 'Your studio portal session has ended. Sign in to the portal again.', 'UNAUTHORIZED');
+    }
+    return session; // portal unreachable: keep working, ask again next time
+  }
+  if (who.role !== 'Admin') {
+    cache_().remove('tok:' + sha256Hex_(tok));
+    throw httpError_(401, 'Only studio admins can open the website screens.', 'UNAUTHORIZED');
+  }
+  session.chk = Date.now() + PORTAL_RECHECK_S_ * 1000;
+  session.name = who.name || session.name;
+  if (who.email) session.email = who.email;
+  try {
+    const left = Math.max(1, Math.floor((session.exp - Date.now()) / 1000));
+    cache_().put('tok:' + sha256Hex_(tok), JSON.stringify(session), left);
+  } catch (e) {
+    /* ignore */
+  }
+  return session;
 }
 
 /** Validates req.token. Returns the admin email or throws 401. */
@@ -234,6 +279,12 @@ function requireAdmin_(req) {
     session = null;
   }
   if (!session || typeof session.exp !== 'number' || session.exp <= Date.now()) throw unauth();
+  if (session.kind === 'portal' && typeof session.pt === 'string') {
+    session = recheckPortalSession_(tok, session);
+    EXEC_.adminEmail = session.email;
+    EXEC_.adminName = session.name || '';
+    return session.email;
+  }
   const cfg = adminConfig_();
   if (!cfg.email || session.cv !== credentialVersion_(cfg)) throw unauth();
   EXEC_.adminEmail = session.email;
@@ -255,5 +306,10 @@ function hLogout_(req) {
 /* GET /auth/me */
 function hMe_(req) {
   const email = requireAdmin_(req);
-  return { status: 200, data: { admin: adminUser_(email, prop_('ADMIN_LAST_LOGIN_AT') || null) } };
+  const admin = adminUser_(email, prop_('ADMIN_LAST_LOGIN_AT') || null);
+  if (EXEC_.adminName) {
+    admin.name = EXEC_.adminName;
+    admin.via = 'portal';
+  }
+  return { status: 200, data: { admin: admin } };
 }

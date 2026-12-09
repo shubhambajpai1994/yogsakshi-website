@@ -42,8 +42,8 @@ These are like passwords. They are stored safely inside your Apps Script project
 
 | Property | What to put | Required? |
 |---|---|---|
-| `ADMIN_EMAIL` | The email you will use to sign in to the website's admin portal, e.g. `yogsakshi26@gmail.com` | Yes |
-| `ADMIN_PASSWORD` | A new password for the admin portal. Use at least 12 characters. Do **not** use your Google password. | Yes |
+| `ADMIN_EMAIL` | Backup sign-in email for the website screens, used only outside the studio portal (e.g. `/admin?standalone=1`). Inside the portal, admins are signed in automatically from the portal's own user list. | Recommended |
+| `ADMIN_PASSWORD` | Backup password that goes with `ADMIN_EMAIL` (at least 8 characters, 12+ is safer; not your portal PIN or Google password). Not needed for signing in through the studio portal. | Recommended |
 | `RAZORPAY_KEY_ID` | From Razorpay (see Part 6). Starts with `rzp_test_` or `rzp_live_` | For online payments |
 | `RAZORPAY_KEY_SECRET` | From Razorpay, shown together with the Key ID | For online payments |
 | `STUDIO_NOTIFY_EMAIL` | Where new booking and enquiry emails should go. If you leave it out, they go to the Google account that owns the Sheet. | Optional |
@@ -155,8 +155,9 @@ would have to change `config.js` again.
 
 ## Changing the admin password
 
-Project Settings → Script Properties → edit `ADMIN_PASSWORD` → Save. Everyone who was signed in to the website
-screens is signed out at once (inside the studio portal they are signed in again automatically). No new deployment is needed.
+Project Settings → Script Properties → edit `ADMIN_PASSWORD` → Save. Everyone who used the backup email/password
+is signed out at once. People signed in through the studio portal are not affected: the portal's user list decides who
+is an admin (it is asked again every 5 minutes, so removing someone's Admin role there also ends their website access). No new deployment is needed.
 
 If you type the wrong password 10 times, sign-in is blocked for 15 minutes for that email.
 
