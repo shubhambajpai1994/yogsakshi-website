@@ -173,6 +173,19 @@ footer{padding-bottom:84px}
   section.s-hero>div{padding-left:0!important;padding-right:0!important}
   section.s-hero>div:first-child{flex:none!important;gap:12px!important}
   .hero-sub{display:block!important;font-size:16px!important;line-height:1.6!important;text-align:center;max-width:30em!important;margin:0 auto!important;color:#5E4A53}
+
+  /* phones, top of page: small logo left, then headline, photo, subheading */
+  .ann{display:none!important}
+  .hdr{justify-content:flex-start!important;padding:14px 20px 4px!important}
+  .hdr>div{align-items:flex-start!important}
+  .hdr span[style*="font-size: 30px"]{font-size:21px!important}
+  .hdr span[style*="letter-spacing: 0.55em"]{font-size:8px!important;margin-top:4px!important}
+  .hero-text{display:contents!important}
+  .hero-h1{order:1}
+  .hero-media{order:2!important}
+  .hero-sub{order:3}
+  .hero-img{height:clamp(250px,calc(100svh - 470px),420px)!important}
+  section.s-hero{gap:16px!important}
 }
 </style>
 <script src="config.js"></script>
@@ -192,7 +205,7 @@ footer{padding-bottom:84px}
 </header>
 
 <section class="s-hero" style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 80px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<div class="hero-text" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <span class="hero-eyebrow" style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #8A5A3B; font-weight: 500"><span style="width: 36px; height: 1px; background: #B07A55"></span>Year-End Reset Offer</span>
 <h1 class="hero-h1" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(46px, 6.4vw, 84px); line-height: 1; color: #3E1530; letter-spacing: -0.01em">Start 2027 <em style="font-style: italic; color: #5B1E3F">stronger, calmer</em> and lighter</h1>
 <p class="hero-sub" style="margin: 0; font-size: 18px; color: #5E4A53; max-width: 470px; font-weight: 300">Live, interactive yoga classes, not recordings. We see you, guide you and correct your posture in real time, in small batches, from the comfort of your home.</p>
