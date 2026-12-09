@@ -36,6 +36,25 @@ details[open] .faq-plus{transform:rotate(45deg)}
   .mid-img{height:320px!important}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* free-mat card: the hero's small mat note is replaced by this card */
+.hero-perk{display:none!important}
+.gift-card{transition:transform .2s, box-shadow .2s}
+.gift-card:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(62,21,48,.12)!important}
+@media (max-width:640px){
+  .s-gift{padding:4px 20px 28px!important}
+  .gift-card{display:grid!important;grid-template-columns:92px 1fr;column-gap:14px!important;row-gap:4px!important;padding:16px!important;border-radius:22px!important;align-items:center!important}
+  .gift-text{display:contents!important}
+  .gift-img{grid-column:1;grid-row:1 / span 3;width:92px!important;height:92px!important;border-radius:16px!important;align-self:center}
+  .gift-img img{width:82px!important}
+  .gift-eyebrow{grid-column:2;grid-row:1;font-size:10px!important;letter-spacing:.14em!important}
+  .gift-title{grid-column:2;grid-row:2;font-size:22px!important;line-height:1.1!important}
+  .gift-value{grid-column:2;grid-row:3}
+  .gift-value s{font-size:15px!important}
+  .gift-value span{font-size:24px!important}
+  .gift-sub{grid-column:1 / -1;grid-row:4;font-size:13.5px!important;margin-top:10px}
+  .gift-cta{grid-column:1 / -1;grid-row:5;width:100%;justify-content:center;padding:13px 18px!important;font-size:12px!important;margin-top:8px}
+}
+
 /* ---- sticky action bar: hidden until the hero button scrolls away (all sizes) ---- */
 .sticky-bar{transform:translateY(110%);transition:transform .35s ease;padding-bottom:env(safe-area-inset-bottom)}
 .sticky-bar.show{transform:none}
@@ -228,6 +247,19 @@ footer{padding-bottom:84px}
 </div>
 </section>
 
+<section class="s-gift" style="max-width: 1160px; margin: 0 auto; padding: 0 24px 40px; box-sizing: border-box">
+<a href="#plans" class="gift-card" style="display: flex; align-items: center; gap: 22px; text-decoration: none; color: #2E1A24; background: linear-gradient(135deg, #FFFBF6 0%, #F6EADB 100%); border: 1px solid #E2CDB6; border-radius: 26px; padding: 18px 26px 18px 18px; box-shadow: 0 18px 40px rgba(62, 21, 48, 0.08); position: relative; overflow: hidden">
+<span class="gift-img" style="flex: none; width: 116px; height: 116px; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(62, 21, 48, 0.08)"><img src="assets/boldfit-mat.jpg" alt="Boldfit Premium Yoga Mat with alignment lines" width="104" height="99" style="width: 104px; height: auto; display: block"></span>
+<span class="gift-text" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span class="gift-eyebrow" style="display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8A5A3B; font-weight: 500"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A5A3B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>Free with 3 &amp; 6 month plans</span>
+<span class="gift-title" style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500; line-height: 1.1; color: #3E1530">Boldfit Premium Yoga Mat</span>
+<span class="gift-value" style="display: flex; align-items: baseline; gap: 10px"><s style="font-size: 17px; color: #8A7A80; text-decoration-thickness: 1px">₹2,499</s><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; font-style: italic; color: #5B1E3F; line-height: 1">Free</span></span>
+<span class="gift-sub" style="font-size: 15px; color: #5E4A53; line-height: 1.5">Alignment lines, 5mm cushioning, anti-slip grip. Delivered to your home in 5 to 7 days.</span>
+</span>
+<span class="gift-cta" style="box-sizing: border-box; flex: none; display: inline-flex; align-items: center; gap: 8px; background: #5B1E3F; color: #F8F1E8; padding: 14px 22px; border-radius: 999px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap">Claim with a plan <span aria-hidden="true">&rarr;</span></span>
+</a>
+</section>
+
 <section class="s-trust" style="border-top: 1px solid #E2CDB6; border-bottom: 1px solid #E2CDB6">
 <div style="max-width: 1160px; margin: 0 auto; padding: 22px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 16px 32px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #3E1530">
 <span style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5A3B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>Live &amp; interactive</span>
@@ -261,7 +293,10 @@ footer{padding-bottom:84px}
 </div>
 
 <div class="plan plan-3" style="background: #FFFBF6; border: 1px solid #E7D6C3; border-radius: 28px; padding: 38px 30px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
 <span style="font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #8A5A3B; font-weight: 500">3 Months</span>
+<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; background: #F1E6D8; color: #5B1E3F; padding: 6px 12px; border-radius: 999px; font-weight: 500; white-space: nowrap">+ Free yoga mat</span>
+</div>
 <div style="font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 500; color: #3E1530; line-height: 1" class="plan-price">₹3,999</div>
 <div style="font-size: 14px; color: #5E4A53; min-height: 22px">Just ₹1,333 a month</div>
 <div style="height: 1px; background: #E7D6C3"></div>
@@ -270,7 +305,7 @@ footer{padding-bottom:84px}
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5A3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l5 5L20 7"/></svg>Complimentary diet plan</li>
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5A3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l5 5L20 7"/></svg>Flexible slots, switch anytime</li>
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5A3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l5 5L20 7"/></svg>Ongoing guidance and doubt support</li>
-<li style="display: flex; gap: 10px; align-items: center; background: #F1E6D8; border-radius: 12px; padding: 10px 12px; color: #3E1530; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5A3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>FREE Boldfit Premium Yoga Mat</li>
+<li style="display: flex; gap: 10px; align-items: center; background: #F1E6D8; border-radius: 12px; padding: 10px 12px; color: #3E1530; font-weight: 500"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="assets/boldfit-mat.jpg" alt="" width="34" height="32" loading="lazy" style="width: 34px; height: auto; display: block"></span><span style="line-height: 1.3">FREE Boldfit Premium Yoga Mat<span style="display: block; font-size: 13px; font-weight: 400; color: #5E4A53">Worth ₹2,499 · delivered home in 5 to 7 days</span></span></li>
 </ul>
 <a class="btn" href="#checkout" data-plan="3-month" style="margin-top: auto; background: #5B1E3F; color: #F8F1E8; text-decoration: none; padding: 15px; border-radius: 999px; text-align: center; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; min-height: 50px; box-sizing: border-box">Choose 3 Months</a>
 </div>
@@ -288,7 +323,7 @@ footer{padding-bottom:84px}
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8C9A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l5 5L20 7"/></svg>Complimentary diet plan</li>
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8C9A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l5 5L20 7"/></svg>Flexible slots, switch anytime</li>
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8C9A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12l5 5L20 7"/></svg>Ongoing guidance and doubt support</li>
-<li style="display: flex; gap: 10px; align-items: center; background: rgba(232, 201, 166, 0.16); border-radius: 12px; padding: 10px 12px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8C9A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>FREE Boldfit Premium Yoga Mat</li>
+<li style="display: flex; gap: 10px; align-items: center; background: rgba(232, 201, 166, 0.16); border-radius: 12px; padding: 10px 12px; font-weight: 500"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><img src="assets/boldfit-mat.jpg" alt="" width="34" height="32" loading="lazy" style="width: 34px; height: auto; display: block"></span><span style="line-height: 1.3">FREE Boldfit Premium Yoga Mat<span style="display: block; font-size: 13px; font-weight: 400; color: #E8D9CC">Worth ₹2,499 · delivered home in 5 to 7 days</span></span></li>
 </ul>
 <a class="btn" href="#checkout" data-plan="6-month" style="margin-top: auto; background: #E8C9A6; color: #3E1530; text-decoration: none; padding: 15px; border-radius: 999px; text-align: center; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; min-height: 50px; box-sizing: border-box">Choose 6 Months</a>
 </div>
@@ -363,7 +398,7 @@ footer{padding-bottom:84px}
 <img loading="lazy" src="assets/boldfit-mat.jpg" alt="Boldfit Butterfly yoga mat with alignment lines, laid flat and rolled" style="width: 100%; height: auto; display: block">
 </div>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<span style="font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #8A5A3B; font-weight: 500">Free with 3 &amp; 6 month plans</span>
+<span style="font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #8A5A3B; font-weight: 500">Worth ₹2,499 · Free with 3 &amp; 6 month plans</span>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.08; color: #3E1530">Your mat is on us</h2>
 <p style="margin: 0; color: #5E4A53; font-size: 17px">The Boldfit Butterfly Yoga Mat has alignment lines that show exactly where your hands, feet and heels go, so every correction we give you live is easier to follow.</p>
 <div class="mat-feats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; margin-top: 4px">

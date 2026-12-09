@@ -19,8 +19,8 @@
   // Shown prices; the server has the same list and always decides the amount charged.
   var PLANS = {
     '1-month': { title: '1 Month', paise: 149900, per: '', perk: '' },
-    '3-month': { title: '3 Months', paise: 399900, per: 'Just ₹1,333 a month', perk: 'Includes a complimentary diet plan, flexible slots and a FREE Boldfit Premium Yoga Mat.' },
-    '6-month': { title: '6 Months', paise: 599900, per: 'Just ₹1,000 a month', perk: 'Includes a complimentary diet plan, flexible slots and a FREE Boldfit Premium Yoga Mat.' },
+    '3-month': { title: '3 Months', paise: 399900, per: 'Just ₹1,333 a month', perk: 'Includes a complimentary diet plan, flexible slots and a FREE Boldfit Premium Yoga Mat worth ₹2,499.' },
+    '6-month': { title: '6 Months', paise: 599900, per: 'Just ₹1,000 a month', perk: 'Includes a complimentary diet plan, flexible slots and a FREE Boldfit Premium Yoga Mat worth ₹2,499.' },
     demo: { title: 'Demo class', paise: 29900, per: 'One live class', perk: 'The full ₹299 is adjusted when you join a 3 or 6 month plan.' },
   };
   var serverCfg = null;
