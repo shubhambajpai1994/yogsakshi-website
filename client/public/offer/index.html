@@ -41,6 +41,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
 .sticky-bar.show{transform:none}
 footer{padding-bottom:84px}
 @media (prefers-reduced-motion:reduce){.sticky-bar{transition:none}}
+@media (max-width:380px){.sticky-bar>div{padding:10px 12px!important;gap:8px!important}.sticky-bar .btn{padding:12px 18px!important;letter-spacing:.1em!important}}
 
 /* ---- phones ---- */
 @media (max-width:640px){
@@ -154,6 +155,18 @@ footer{padding-bottom:84px}
   section.s-why h3{line-height:1.25!important;margin-bottom:6px!important}
   section.s-why p{font-size:15px}
   .hero-price span:first-child{max-width:none!important}
+
+  /* first screen on phones: just the headline and the photo */
+  .ann-price,.hero-eyebrow,.hero-sub,.hero-price,.hero-ctas,.hero-perk,.hdr-cta{display:none!important}
+  .ann{letter-spacing:.2em!important}
+  .hdr{justify-content:center!important;padding:16px 20px 10px!important}
+  .hdr>div{align-items:center}
+  section.s-hero{padding-top:10px!important;padding-bottom:28px!important;gap:22px!important}
+  section.s-hero>div:first-child{gap:0!important}
+  .hero-h1{font-size:min(44px,10.6vw)!important;text-align:center;line-height:1.05!important}
+  .sticky-bar .btn,.sticky-bar span{white-space:nowrap}
+  .hero-media{width:100%}
+  .hero-img{height:min(460px,calc(100svh - 330px))!important;min-height:340px}
 }
 </style>
 <script src="config.js"></script>
@@ -162,7 +175,7 @@ footer{padding-bottom:84px}
 <body>
 <div style="background: #F8F1E8; color: #2E1A24; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.6; min-height: 100vh">
 
-<div class="ann" style="background: #3E1530; color: #F8F1E8; text-align: center; padding: 10px 16px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase">Year-End Reset Offer · Limited time · Plans starting from ₹1,499</div>
+<div class="ann" style="background: #3E1530; color: #F8F1E8; text-align: center; padding: 10px 16px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase">Year-End Reset Offer · Limited time<span class="ann-price"> · Plans starting from ₹1,499</span></div>
 
 <header class="hdr" style="max-width: 1160px; margin: 0 auto; padding: 22px 24px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 16px">
 <div style="display: flex; flex-direction: column; line-height: 1">
@@ -174,7 +187,7 @@ footer{padding-bottom:84px}
 
 <section class="s-hero" style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 80px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<span style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #8A5A3B; font-weight: 500"><span style="width: 36px; height: 1px; background: #B07A55"></span>Year-End Reset Offer</span>
+<span class="hero-eyebrow" style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #8A5A3B; font-weight: 500"><span style="width: 36px; height: 1px; background: #B07A55"></span>Year-End Reset Offer</span>
 <h1 class="hero-h1" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(46px, 6.4vw, 84px); line-height: 1; color: #3E1530; letter-spacing: -0.01em">Start 2027 <em style="font-style: italic; color: #5B1E3F">stronger, calmer</em> and lighter</h1>
 <p class="hero-sub" style="margin: 0; font-size: 18px; color: #5E4A53; max-width: 470px; font-weight: 300">Live, interactive yoga classes, not recordings. We see you, guide you and correct your posture in real time, in small batches, from the comfort of your home.</p>
 <div class="hero-price" style="display: flex; align-items: baseline; gap: 14px">

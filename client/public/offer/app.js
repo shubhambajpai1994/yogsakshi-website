@@ -332,13 +332,17 @@
   });
 
   /* ------------------------------------------------------------ sticky bar -- */
-  // Shown only once the hero button has scrolled away (so it never covers it), and hidden
-  // while the call-back form is on screen (so it never covers the inputs).
+  // Sticky price bar. Hidden while the call-back form is on screen (so it never covers the inputs).
   (function () {
     var bar = $('stickyBar'), hero = $('heroCta'), cb = $('callback');
     if (!bar || !hero || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('show'); return; }
+    // On phones the hero has no button (the bar carries the price + "View plans"), so the bar
+    // shows from the start there; on larger screens it waits until the hero button scrolls away.
+    var phone = window.matchMedia ? window.matchMedia('(max-width: 640px)') : { matches: false };
     var pastHero = false, atForm = false;
-    var sync = function () { bar.classList.toggle('show', pastHero && !atForm); };
+    var sync = function () { bar.classList.toggle('show', (phone.matches || pastHero) && !atForm); };
+    if (phone.addEventListener) phone.addEventListener('change', sync);
+    sync();
     new IntersectionObserver(function (es) {
       es.forEach(function (en) { pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; });
       sync();
