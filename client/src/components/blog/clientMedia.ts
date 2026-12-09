@@ -13,7 +13,7 @@ export interface ClientImage {
 export const clientMedia = {
   upperBackStretch: { src: '/images/client/sakshi-upper-back-stretch.webp', alt: 'Sakshi practising an upper-body back stretch outdoors', width: 800, height: 1200 },
   contactBanner: { src: '/images/client/sakshi-contact-riverside.webp', alt: 'Sakshi meditating beside a river with palms resting on her knees', width: 1600, height: 1067 },
-  faqBanner: { src: '/images/client/faq-garden-meditation.png', alt: 'Woman meditating in a sunlit tropical garden', width: 1672, height: 941 },
+  faqBanner: { src: '/images/client/faq-garden-meditation.webp', alt: 'Woman meditating in a sunlit tropical garden', width: 1672, height: 941 },
   meditation: { src: '/images/client/sakshi-meditation.webp', alt: 'Sakshi seated in meditation among green palms', width: 1440, height: 960 },
   wheel: { src: '/images/client/sakshi-wheel.webp', alt: 'Sakshi practising wheel pose on a mat outdoors', width: 1440, height: 960 },
   sideBalance: { src: '/images/client/sakshi-side-balance.webp', alt: 'Sakshi practising a side balance on a mat among green palms', width: 1440, height: 960 },

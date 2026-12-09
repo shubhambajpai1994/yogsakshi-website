@@ -70,8 +70,8 @@ function useFields(page: 'classes' | 'site', id: string): CmsFieldsValue {
   return useSection<CmsFieldsValue>(page, id) ?? {};
 }
 
-const FLOWER_1 = '/images/flower-bg-1.png';
-const FLOWER_2 = '/images/flower-bg-2.png';
+const FLOWER_1 = '/images/flower-bg-1.webp';
+const FLOWER_2 = '/images/flower-bg-2.webp';
 
 /* ------------------------------------------------------------------------ */
 /* Hero slideshow card                                                       */
@@ -426,10 +426,10 @@ function Pricing() {
         <circle cx="50" cy="50" r="8" fill="#B8A47E" opacity="0.5" />
       </svg>
       <div className="absolute top-0 left-0 w-[150px] md:w-[300px] opacity-20 pointer-events-none z-10">
-        <img src={asset('/images/b-1.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/b-1.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute bottom-0 right-0 translate-x-1/3 w-[120px] md:w-[200px] opacity-10 z-0 pointer-events-none">
-        <img src={asset('/images/b-3.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/b-3.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="max-w-[92%] md:max-w-[85%] lg:max-w-[80%] mx-auto relative z-20">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">

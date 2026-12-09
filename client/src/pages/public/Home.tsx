@@ -64,7 +64,7 @@ function useHomeHeroImage() {
   const ready = useContentReady();
   const hero = content?.heroes?.homeHero;
   const override = useImage('home', 'hero', '');
-  const src = override || (hero?.custom && hero.image ? hero.image : '/images/yoga-hero-white.png');
+  const src = override || (hero?.custom && hero.image ? hero.image : '/images/yoga-hero-white.webp');
   return { src: mediaUrl(src), alt: hero?.alt || 'Yoga pose', ready };
 }
 
@@ -84,7 +84,7 @@ function Hero({ topPadding }: { topPadding: boolean }) {
       <div aria-hidden="true" data-testid="hero-image-frame" className={`w-full ${h} rounded-sm`} />
     );
 
-  const flower = asset('/images/flower-bg-1.png');
+  const flower = asset('/images/flower-bg-1.webp');
 
   return (
     <section ref={ref} className={`relative ${topPadding ? 'pt-20 ' : ''}w-full overflow-x-clip bg-[#F5F3EE]`}>
@@ -221,7 +221,7 @@ function Hero({ topPadding }: { topPadding: boolean }) {
 /* Practice cards ("pillars")                                                */
 /* ------------------------------------------------------------------------ */
 
-const CLASS_ICONS = ['/images/hatha.png', '/images/ashtanga-icon.svg', '/images/prenatal.png', '/images/sound-healing-icon.svg'];
+const CLASS_ICONS = ['/images/hatha.webp', '/images/ashtanga-icon.svg', '/images/prenatal.webp', '/images/sound-healing-icon.svg'];
 
 /** Mask stays `none` until the icon image has loaded (live). */
 function useLoaded(src: string | undefined): boolean {
@@ -267,8 +267,8 @@ function PracticeCards() {
   const icon3 = useSlotImage('home', 'classIcon3', CLASS_ICONS[2]);
   const icon4 = useSlotImage('home', 'classIcon4', CLASS_ICONS[3]);
   const icons = [icon1, icon2, icon3, icon4];
-  const cornerArt1 = useSlotImage('home', 'cornerArt1', '/images/yoga-class-image-1.png');
-  const cornerArt2 = useSlotImage('home', 'cornerArt2', '/images/yoga-class-image-2.png');
+  const cornerArt1 = useSlotImage('home', 'cornerArt1', '/images/yoga-class-image-1.webp');
+  const cornerArt2 = useSlotImage('home', 'cornerArt2', '/images/yoga-class-image-2.webp');
   const pillars = useSection<CmsCardsValue>('home', 'pillars');
   const hold = useHoldStyle();
 
@@ -314,7 +314,7 @@ function Founder() {
   const v = useSection<CmsFieldsValue>('home', 'instructor') ?? {};
   const hold = useHoldStyle();
   const photo = useSlotImage('home', 'instructor', '/images/sakshi.JPG');
-  const b1 = asset('/images/b-1.png');
+  const b1 = asset('/images/b-1.webp');
 
   return (
     <section className="w-full py-12 md:py-2 bg-white relative overflow-hidden">
@@ -477,17 +477,17 @@ const AUTHENTIC_STYLE = `
 function AuthenticPractice() {
   const v = useSection<CmsFieldsValue>('home', 'gallery') ?? {};
   const hold = useHoldStyle();
-  const photo = useSlotImage('home', 'gallery', '/images/img.png');
+  const photo = useSlotImage('home', 'gallery', '/images/img.webp');
 
   return (
     <section className="w-full bg-[#F6F4EF] py-20 md:py-32 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-[#B8A47E]/10 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#7A8B6E]/10 to-transparent rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
       <div className="absolute top-0 left-0 w-[150px] md:w-[400px] opacity-15 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-1.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-1.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute bottom-0 right-0 w-[200px] md:w-[200px] opacity-15 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-2.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-2.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute top-12 right-[45%] md:right-[52%] animate-float pointer-events-none opacity-20">
         <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -608,10 +608,10 @@ function ClassSchedule() {
       <div className="absolute top-1/2 left-[2%] w-14 h-14 rounded-full bg-[#7A8B6E]/5"></div>
       <div className="absolute bottom-1/3 right-[3%] w-10 h-10 rounded-full bg-[#B8A47E]/8"></div>
       <div className="absolute top-10 left-0 w-[150px] md:w-[300px] opacity-20 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-1.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-1.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute bottom-20 right-0 w-[150px] md:w-[300px] opacity-20 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-2.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-2.webp')} alt="" className="w-full h-auto" />
       </div>
       <BigLotus className="absolute top-16 right-[3%] w-36 h-36 opacity-[0.08]" />
       <div className="absolute -bottom-10 -left-10 w-[200px] h-[200px] opacity-[0.03] pointer-events-none">

@@ -17,10 +17,14 @@
     "build:pages": "npm run build:pages -w client",
     "build:demo": "npm run build:demo -w client",
     "preview": "npm run preview -w client",
+    "start": "node server/index.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm test --workspaces --if-present && node --test client/portal-addon/compose.test.mjs",
     "fetch-assets": "node scripts/fetch-assets.mjs",
     "sync-portal": "node scripts/sync-portal.mjs"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
   },
   "devDependencies": {
     "concurrently": "^9.2.0",

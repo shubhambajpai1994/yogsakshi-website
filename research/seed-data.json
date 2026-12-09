@@ -504,8 +504,8 @@
       }
     },
     "heroes": {
-      "homeHero": { "image": "/images/yoga-hero-white.png", "alt": "Yoga pose", "custom": false },
-      "checkoutHero": { "image": "/images/book.png", "alt": "Yoga class booking", "custom": false },
+      "homeHero": { "image": "/images/yoga-hero-white.webp", "alt": "Yoga pose", "custom": false },
+      "checkoutHero": { "image": "/images/book.webp", "alt": "Yoga class booking", "custom": false },
       "classesSlides": [
         { "image": "/images/classes/hero/slide_1_meditation.webp", "alt": "Sakshi seated in meditation outdoors", "custom": false },
         { "image": "/images/classes/hero/slide_2_camel.webp", "alt": "Sakshi practising camel pose outdoors", "custom": false },

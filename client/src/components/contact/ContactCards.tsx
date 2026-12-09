@@ -17,10 +17,10 @@ export default function ContactCards() {
   return (
     <section aria-labelledby="contact-enquiry" className="py-16 md:py-24 bg-[#F6F4EF] relative overflow-hidden">
       <div className="absolute top-0 -left-24 md:-left-36 w-32 md:w-48 opacity-15 pointer-events-none" aria-hidden="true">
-        <img src={asset('/images/flower-bg-1.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-1.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute bottom-0 -right-24 md:-right-36 w-32 md:w-48 opacity-15 pointer-events-none" aria-hidden="true">
-        <img src={asset('/images/flower-bg-2.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-2.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="max-w-7xl mx-auto px-6 relative">
         <div className="text-center mb-10 md:mb-12">

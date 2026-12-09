@@ -1,6 +1,6 @@
 /**
  * Checkout "Book a class" hero (docs/_spec/08-checkout.md §C.1, live `Checkout` chunk `S`).
- * Text left, /images/book.png + 6 floating feature badges right.
+ * Text left, /images/book.webp + 6 floating feature badges right.
  * OWNER: Frontend Dev 4 (checkout).
  */
 import { PackageOpen } from 'lucide-react';
@@ -27,7 +27,7 @@ function useCheckoutHeroImage() {
   const ready = useContentReady();
   const hero = content?.heroes?.checkoutHero;
   const override = useImage('checkout', 'hero', '');
-  const src = override || (hero?.custom && hero.image ? hero.image : '/images/book.png');
+  const src = override || (hero?.custom && hero.image ? hero.image : '/images/book.webp');
   return { src: mediaUrl(src), alt: hero?.alt || 'Yoga class booking', ready };
 }
 
@@ -133,7 +133,7 @@ export default function CheckoutHero() {
       <div className="absolute bottom-10 left-10 w-20 h-20 rounded-full bg-[#7A8B6E]/8" />
       <div className="absolute top-1/2 left-[5%] w-12 h-12 rounded-full bg-[#AEA17E]/10" />
       <div className="absolute top-0 right-0 w-[200px] md:w-[400px] opacity-15 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-2.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-2.webp')} alt="" className="w-full h-auto" />
       </div>
       <svg
         className="absolute top-12 right-[45%] w-20 h-20 opacity-[0.08]"

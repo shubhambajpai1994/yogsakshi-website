@@ -711,10 +711,10 @@ export default function BookingForm({ paymentMode = 'plan' }: { paymentMode?: Pa
       )}
       <div className="absolute top-0 left-0 w-full h-[750px] bg-[#F5F3EE] rounded-b-[60px] md:rounded-b-[100px] shadow-sm z-0" />
       <div className="absolute top-0 right-0 w-[200px] md:w-[500px] opacity-15 pointer-events-none z-0 animate-pulse-slow">
-        <img src={asset('/images/flower-bg-2.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-2.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute bottom-0 left-0 w-[200px] md:w-[400px] opacity-15 pointer-events-none z-0 rotate-180">
-        <img src={asset('/images/flower-bg-1.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-1.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute top-40 left-10 w-64 h-64 bg-[#B8A47E]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-40 right-10 w-80 h-80 bg-[#7A8B6E]/10 rounded-full blur-3xl pointer-events-none" />

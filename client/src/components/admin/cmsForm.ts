@@ -43,8 +43,8 @@ export interface PageForm {
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 export const DEFAULT_HEROES: Heroes = {
-  homeHero: { image: '/images/yoga-hero-white.png', alt: 'Yoga pose', custom: false },
-  checkoutHero: { image: '/images/book.png', alt: 'Yoga class booking', custom: false },
+  homeHero: { image: '/images/yoga-hero-white.webp', alt: 'Yoga pose', custom: false },
+  checkoutHero: { image: '/images/book.webp', alt: 'Yoga class booking', custom: false },
   classesSlides: CLASSES_SLIDE_DEFAULTS,
 };
 

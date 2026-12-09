@@ -29,15 +29,15 @@ export default function ContactSection() {
   const v = useSection<CmsFieldsValue>('site', 'contactSection') ?? {};
   const book = useText('site', 'buttons.book');
   const hold = useHoldStyle();
-  const photo = useSlotImage('site', 'contactSection', '/images/contatPage.png');
+  const photo = useSlotImage('site', 'contactSection', '/images/contatPage.webp');
 
   return (
     <section className="relative w-full py-14 md:py-20 overflow-hidden">
       <div className="absolute top-0 left-0 w-[120px] md:w-[250px] opacity-20 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-1.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-1.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute bottom-0 right-0 w-[120px] md:w-[250px] opacity-20 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-2.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-2.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute top-0 left-0 w-[400px] h-[400px] opacity-[0.03] pointer-events-none">
         <Blob className="w-full h-full" />

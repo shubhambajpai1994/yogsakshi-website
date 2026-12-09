@@ -14,7 +14,7 @@ export default function Footer() {
   const contact = useContact();
   const f = useSection<CmsFieldsValue>('site', 'footer') ?? {};
   const hold = useHoldStyle();
-  const footerBackground = useSlotImage('site', 'footerBackground', '/images/footer-background.png');
+  const footerBackground = useSlotImage('site', 'footerBackground', '/images/footer-background.webp');
   const menuLogo = useSlotImage('site', 'menuLogo', '/images/sidebar_logo.png');
 
   const bg = {

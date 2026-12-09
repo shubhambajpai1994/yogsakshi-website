@@ -56,9 +56,9 @@ export const CLASSES_SLIDE_DEFAULTS: HeroImage[] = [
 ];
 
 const ICONS: Array<[string, string]> = [
-  ['Asana & Strength', '/images/hatha.png'],
+  ['Asana & Strength', '/images/hatha.webp'],
   ['Pranayama & Breath', '/images/ashtanga-icon.svg'],
-  ['Mobility & Flexibility', '/images/prenatal.png'],
+  ['Mobility & Flexibility', '/images/prenatal.webp'],
   ['Guided Relaxation', '/images/sound-healing-icon.svg'],
 ];
 
@@ -72,7 +72,7 @@ export const PAGE_SLOTS: PageSlot[] = [
     label: 'Home hero',
     group: 'Top banner',
     note: 'Transparent PNG or WebP cut-out. Shown whole in all three Home layouts.',
-    defaultSrc: '/images/yoga-hero-white.png',
+    defaultSrc: '/images/yoga-hero-white.webp',
     defaultAlt: 'Yoga pose',
     spec: spec(1080, 680, 'about 16:10', { mustBeTransparent: true }),
     fit: 'whole',
@@ -98,7 +98,7 @@ export const PAGE_SLOTS: PageSlot[] = [
     label: 'Corner illustration 1 (right)',
     group: 'Class types',
     note: 'Transparent PNG shown faintly (20%) in the top-right corner of the classes section.',
-    defaultSrc: '/images/yoga-class-image-1.png',
+    defaultSrc: '/images/yoga-class-image-1.webp',
     spec: spec(800, 1000, '4:5'),
     fit: 'whole',
     decorative: true,
@@ -110,13 +110,13 @@ export const PAGE_SLOTS: PageSlot[] = [
     label: 'Corner illustration 2 (left)',
     group: 'Class types',
     note: 'Transparent PNG shown faintly (20%) in the top-left corner of the classes section.',
-    defaultSrc: '/images/yoga-class-image-2.png',
+    defaultSrc: '/images/yoga-class-image-2.webp',
     spec: spec(800, 1000, '4:5'),
     fit: 'whole',
     decorative: true,
   },
   { kind: 'image', page: 'home', id: 'instructor', label: 'Instructor photo', group: 'Meet the founder', note: "Shown whole at its own shape beside Sakshi's story. Keep about 3:2.", defaultSrc: '/images/sakshi.JPG', spec: spec(1600, 1067, '3:2'), fit: 'whole' },
-  { kind: 'image', page: 'home', id: 'gallery', label: 'Gallery photo', group: 'Philosophy', note: "Shown whole at its own shape. Keep about the same shape as today's photo.", defaultSrc: '/images/img.png', spec: spec(1200, 824, 'about 3:2'), fit: 'whole' },
+  { kind: 'image', page: 'home', id: 'gallery', label: 'Gallery photo', group: 'Philosophy', note: "Shown whole at its own shape. Keep about the same shape as today's photo.", defaultSrc: '/images/img.webp', spec: spec(1200, 824, 'about 3:2'), fit: 'whole' },
   { kind: 'image', page: 'home', id: 'scheduleAvatar', label: 'Schedule avatar', group: 'Class schedule', note: 'Cropped to a small circle on each class in the schedule.', defaultSrc: '/images/yog_sakshi.jpg', spec: spec(400, 400, '1:1', { cropped: true }), fit: 'circle' },
   // About
   { kind: 'image', page: 'about', id: 'portrait', label: 'About portrait', group: 'Meet Sakshi', note: 'Cropped into a 350×415 frame beside the story.', defaultSrc: '/images/sakshi.JPG', spec: spec(700, 830, '5:6', { cropped: true }), fit: 'cover' },
@@ -138,7 +138,7 @@ export const PAGE_SLOTS: PageSlot[] = [
     fit: 'cover',
   },
   { kind: 'image', page: 'about', id: 'benefitsBack', label: 'Benefits photo (back)', group: 'Benefits', note: 'The larger, rear photo in the benefits section. Cropped to fill.', defaultSrc: '/images/client/sakshi-upper-back-stretch.webp', spec: spec(800, 1200, '2:3', { cropped: true }), fit: 'cover' },
-  { kind: 'image', page: 'about', id: 'benefitsFront', label: 'Benefits photo (front)', group: 'Benefits', note: 'The smaller photo in front. Cropped to fill.', defaultSrc: '/images/p-11.png', spec: spec(816, 1224, '2:3', { cropped: true }), fit: 'cover' },
+  { kind: 'image', page: 'about', id: 'benefitsFront', label: 'Benefits photo (front)', group: 'Benefits', note: 'The smaller photo in front. Cropped to fill.', defaultSrc: '/images/p-11.webp', spec: spec(816, 1224, '2:3', { cropped: true }), fit: 'cover' },
   { kind: 'image', page: 'about', id: 'intro', label: 'About intro photo', group: 'Our philosophy', note: 'Cropped to a circle.', defaultSrc: '/images/about/sakshi_pranayama.webp', spec: spec(1200, 1200, '1:1', { cropped: true }), fit: 'circle' },
   // Classes
   {
@@ -163,21 +163,21 @@ export const PAGE_SLOTS: PageSlot[] = [
     label: 'Checkout hero',
     group: 'Top banner',
     note: 'Transparent PNG or WebP cut-out. Shown whole beside the booking form.',
-    defaultSrc: '/images/book.png',
+    defaultSrc: '/images/book.webp',
     defaultAlt: 'Yoga class booking',
     spec: spec(676, 1080, 'about 5:8', { mustBeTransparent: true }),
     fit: 'whole',
   },
   // Contact / FAQ
   { kind: 'image', page: 'contact', id: 'banner', label: 'Contact banner', group: 'Top banner', note: 'Cropped to fill the banner at the top of the Contact page.', defaultSrc: '/images/client/sakshi-contact-riverside.webp', spec: spec(1600, 1067, '3:2', { cropped: true }), fit: 'cover' },
-  { kind: 'image', page: 'faq', id: 'banner', label: 'FAQ banner', group: 'FAQ page', note: 'Cropped to fill, focused at 75% across and 25% down.', defaultSrc: '/images/client/faq-garden-meditation.png', spec: spec(1672, 941, '16:9', { cropped: true }), fit: 'cover' },
+  { kind: 'image', page: 'faq', id: 'banner', label: 'FAQ banner', group: 'FAQ page', note: 'Cropped to fill, focused at 75% across and 25% down.', defaultSrc: '/images/client/faq-garden-meditation.webp', spec: spec(1672, 941, '16:9', { cropped: true }), fit: 'cover' },
   // Site-wide
   { kind: 'image', page: 'site', id: 'headerLogo', label: 'Header logo', group: 'Menu', note: 'Transparent PNG, shown whole in the top bar of every page.', defaultSrc: '/images/header_logo2.png', spec: spec(1200, 530, 'about 9:4'), fit: 'whole' },
   { kind: 'image', page: 'site', id: 'menuLogo', label: 'Menu and footer logo', group: 'Menu', note: 'Transparent PNG, shown whole in the side menu and both footer areas.', defaultSrc: '/images/sidebar_logo.png', spec: spec(1200, 515, 'about 7:3'), fit: 'whole' },
   { kind: 'image', page: 'site', id: 'headerBackground', label: 'Header background', group: 'Menu', note: 'Background pattern behind the top bar. Decorative.', defaultSrc: '/images/header-background-4e5982.png', spec: spec(1440, 112, 'about 13:1', { cropped: true }), fit: 'cover', decorative: true },
   { kind: 'image', page: 'site', id: 'menuBackground', label: 'Side menu background', group: 'Menu', note: 'Behind the phone side menu, under a dark green tint. Cropped to fill.', defaultSrc: '/images/imgi_33_Side-area-bacg-img-2.jpg', spec: spec(450, 1100, 'about 2:5', { cropped: true }), fit: 'cover' },
-  { kind: 'image', page: 'site', id: 'footerBackground', label: 'Footer background', group: 'Footer', note: 'Background behind both footer areas. Decorative.', defaultSrc: '/images/footer-background.png', spec: spec(1920, 1200, '8:5', { cropped: true }), fit: 'cover', decorative: true },
-  { kind: 'image', page: 'site', id: 'contactSection', label: 'Contact section photo', group: 'Contact section', note: 'Shown on Home and About beside the contact details. Cropped to fill a portrait frame.', defaultSrc: '/images/contatPage.png', spec: spec(1200, 1500, '4:5', { cropped: true }), fit: 'cover' },
+  { kind: 'image', page: 'site', id: 'footerBackground', label: 'Footer background', group: 'Footer', note: 'Background behind both footer areas. Decorative.', defaultSrc: '/images/footer-background.webp', spec: spec(1920, 1200, '8:5', { cropped: true }), fit: 'cover', decorative: true },
+  { kind: 'image', page: 'site', id: 'contactSection', label: 'Contact section photo', group: 'Contact section', note: 'Shown on Home and About beside the contact details. Cropped to fill a portrait frame.', defaultSrc: '/images/contatPage.webp', spec: spec(1200, 1500, '4:5', { cropped: true }), fit: 'cover' },
 ];
 
 export const slotsFor = (page: ContentPageKey) => PAGE_SLOTS.filter((s) => s.page === page);

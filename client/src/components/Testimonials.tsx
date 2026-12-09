@@ -67,10 +67,10 @@ export default function Testimonials() {
   return (
     <section className="w-full relative py-16 md:py-20 overflow-hidden">
       <div className="absolute top-0 left-0 w-[150px] md:w-[300px] pointer-events-none select-none z-99 opacity-20">
-        <img src={asset('/images/b-2.png')} alt="" className="w-full h-auto object-contain" />
+        <img src={asset('/images/b-2.webp')} alt="" className="w-full h-auto object-contain" />
       </div>
       <div className="absolute bottom-[-50px] right-0 w-[120px] md:w-[300px] pointer-events-none select-none z-99 opacity-20">
-        <img src={asset('/images/b-3.png')} alt="" className="w-full h-auto object-contain" />
+        <img src={asset('/images/b-3.webp')} alt="" className="w-full h-auto object-contain" />
       </div>
       <div className="max-w-[95%] md:max-w-[77%] mx-auto px-6 relative z-10">
         <h2

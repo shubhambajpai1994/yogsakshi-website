@@ -21,7 +21,7 @@ interface FeedItem {
 
 const CURATED: FeedItem[] = [
   { _id: 'C3XpbPASXxw', url: 'https://www.instagram.com/reel/C3XpbPASXxw/', image: '/images/reel1.jpg' },
-  { _id: 'C2YiKCQyeup', url: 'https://www.instagram.com/reel/C2YiKCQyeup/', image: '/images/reel22.png' },
+  { _id: 'C2YiKCQyeup', url: 'https://www.instagram.com/reel/C2YiKCQyeup/', image: '/images/reel22.webp' },
   { _id: 'C3TsUlZS8zD', url: 'https://www.instagram.com/reel/C3TsUlZS8zD/', image: '/images/reel3.jpg' },
   { _id: 'C3Oi2DASbY_', url: 'https://www.instagram.com/reel/C3Oi2DASbY_/', image: '/images/reel4.jpg' },
   { _id: 'C1vgwB3ygDR', url: 'https://www.instagram.com/reel/C1vgwB3ygDR/', image: '/images/reel5.jpg' },
@@ -72,10 +72,10 @@ export default function InstagramSection() {
       <div className="absolute top-20 left-[5%] w-20 h-20 rounded-full bg-[#3E4939]/5"></div>
       <div className="absolute bottom-16 right-[8%] w-14 h-14 rounded-full bg-[#AEA17E]/10"></div>
       <div className="absolute bottom-0 right-0 w-[150px] md:w-[350px] opacity-20 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-2.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-2.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute top-30 left-0 w-[120px] md:w-[300px] opacity-20 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-1.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-1.webp')} alt="" className="w-full h-auto" />
       </div>
       <Lotus className="absolute bottom-10 left-[3%] w-24 h-24 opacity-[0.06]" />
       <div className="max-w-[95%] md:max-w-[92%] mx-auto relative z-10">

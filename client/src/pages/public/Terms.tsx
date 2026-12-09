@@ -52,10 +52,10 @@ export default function Terms() {
   return (
     <div className="w-full bg-[#FAFAF9] min-h-screen relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[200px] md:w-[500px] opacity-15 pointer-events-none z-0">
-        <img src={asset('/images/flower-bg-2.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-2.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="absolute bottom-0 left-0 w-[200px] md:w-[400px] opacity-15 pointer-events-none z-0 rotate-180">
-        <img src={asset('/images/flower-bg-1.png')} alt="" className="w-full h-auto" />
+        <img src={asset('/images/flower-bg-1.webp')} alt="" className="w-full h-auto" />
       </div>
       <div className="max-w-3xl mx-auto px-4 md:px-8 pt-32 pb-20 relative z-10">
         <div className="text-center mb-16">

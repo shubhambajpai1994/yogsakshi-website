@@ -12,8 +12,8 @@ import RenderMarks from '@/components/RenderMarks';
 import { useContentReady, useHoldStyle, useSection, useSiteContent, useSlotImage, useText } from '@/hooks/useSiteContent';
 import { asset, mediaUrl } from '@/lib/asset';
 
-const FLOWER_1 = '/images/flower-bg-1.png';
-const FLOWER_2 = '/images/flower-bg-2.png';
+const FLOWER_1 = '/images/flower-bg-1.webp';
+const FLOWER_2 = '/images/flower-bg-2.webp';
 const BODY = 'text-[16px] md:text-[17px] text-[#5A6655] leading-[1.667em]';
 
 function Flower({ className, src, lazy }: { className: string; src: string; lazy?: boolean }) {
@@ -271,7 +271,7 @@ function Benefits({ hold }: { hold: CSSProperties | undefined }) {
   const v = useSection<CmsFieldsValue>('about', 'benefitsText') ?? {};
   const list = useSection<CmsListValue>('about', 'benefitsList')?.items ?? [];
   const back = useSlotImage('about', 'benefitsBack', '/images/client/sakshi-upper-back-stretch.webp');
-  const front = useSlotImage('about', 'benefitsFront', '/images/p-11.png');
+  const front = useSlotImage('about', 'benefitsFront', '/images/p-11.webp');
 
   return (
     <section className="py-20 md:py-32 bg-white overflow-hidden relative">
