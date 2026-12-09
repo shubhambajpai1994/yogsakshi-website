@@ -331,7 +331,25 @@
     }
   });
 
-  // Deep link: offer.yogsakshi.com/#plan-3-month opens that checkout (handy for ad buttons).
+  /* ------------------------------------------------------------ sticky bar -- */
+  // Shown only once the hero button has scrolled away (so it never covers it), and hidden
+  // while the call-back form is on screen (so it never covers the inputs).
+  (function () {
+    var bar = $('stickyBar'), hero = $('heroCta'), cb = $('callback');
+    if (!bar || !hero || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('show'); return; }
+    var pastHero = false, atForm = false;
+    var sync = function () { bar.classList.toggle('show', pastHero && !atForm); };
+    new IntersectionObserver(function (es) {
+      es.forEach(function (en) { pastHero = !en.isIntersecting && en.boundingClientRect.top < 0; });
+      sync();
+    }).observe(hero);
+    if (cb) new IntersectionObserver(function (es) {
+      es.forEach(function (en) { atForm = en.isIntersecting; });
+      sync();
+    }, { threshold: 0.15 }).observe(cb);
+  })();
+
+  // Deep link: yogsakshi.com/offer/#plan-3-month opens that checkout (handy for ad buttons).
   var m = location.hash.match(/^#plan-(1-month|3-month|6-month|demo)$/);
   if (m) setTimeout(function () { openCheckout(m[1]); }, 300);
 })();
