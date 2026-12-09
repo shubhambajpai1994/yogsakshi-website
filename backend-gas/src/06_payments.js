@@ -502,7 +502,10 @@ function verifyBooking_(req, kind) {
   }
   if (!pm.mode || pm.mode !== 'mock') verifyProviderPayment_(paymentId, order);
   const res = finalizeBooking_(orderId, paymentId, intake, 'checkout');
-  if (!res.duplicate) sendBookingEmails_(res.booking);
+  if (!res.duplicate) {
+    sendBookingEmails_(res.booking);
+    leadAfterSiteBooking_(res.booking); // 12_leads.js: an offer-page ad lead who booked on the website → auto Purchase
+  }
   return bookingResponse_(res.booking, res.duplicate);
 }
 
@@ -570,6 +573,7 @@ function reconcileRun_() {
           booked++;
           sendBookingEmails_(r.booking);
           if (o.kind === 'offer') offerAfterPaid_(o, r.booking); // 12_leads.js: lead → paid + Meta Purchase
+          else leadAfterSiteBooking_(r.booking); // website booking that matches an offer-page lead → auto Purchase
         }
       } else {
         withLock_(function () {

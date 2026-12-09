@@ -238,9 +238,15 @@ and is hidden from Google (`noindex`). It uses this same backend:
 * **Signals to Meta** (with `META_PIXEL_ID` and `META_CAPI_TOKEN` set). The browser Pixel and the server send each event with the same ID, so Meta counts it once:
   * **Lead**: the call-back form.
   * **InitiateCheckout**: the visitor opens the payment.
-  * **Purchase**: a payment on the page, with the amount.
-  * **QualifiedLead**: you mark the lead "Good lead" in the portal → Website → Leads.
-  * **Purchase**: you mark the lead "Joined" in the portal (for someone who paid on WhatsApp or UPI), with the amount you enter.
+  * **Purchase** (automatic, with the amount): a payment on the offer page **or** a booking on the main
+    website (`yogsakshi.com`) whose phone number matches an offer-page lead from the last 60 days. Either way
+    the lead is marked "Joined" and Meta is told, with no action from you — the ad attribution from the first
+    click is carried over. It is sent once per person.
+  * **QualifiedLead** (optional, manual): you tap "Good lead" in the portal → Website → Leads.
+  * **Purchase** (manual): you tap "Joined" for someone who paid a way the system can't see (cash, UPI, a
+    Razorpay link on WhatsApp), with the amount you enter.
 
-  In Meta Ads Manager you can then optimise for Purchase, or create a custom conversion on `QualifiedLead`.
+  In Meta Ads Manager, optimise the campaign for **Purchase** so Meta chases people who actually join. Point the
+  ads at the offer page and send anyone you talk to, to the offer page or the website checkout, and conversions
+  are reported automatically.
 * Test payments (`ALLOW_MOCK_PAYMENTS`) are never reported to Meta.

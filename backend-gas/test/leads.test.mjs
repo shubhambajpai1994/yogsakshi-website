@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { createHarness, fail, ok, ready } from './helpers.mjs';
+import { createHarness, fail, intake, mockBook, ok, ready, rzpBook } from './helpers.mjs';
 
 const META = { META_PIXEL_ID: '123456789012345', META_CAPI_TOKEN: 'EAAtesttoken' };
 
@@ -236,5 +236,64 @@ describe('offer checkout', () => {
   test('setup creates the Leads tab and checkSetup passes it', () => {
     const h = harness();
     assert.match(h.checkSetup(), /"Leads": 0 row\(s\)/);
+  });
+});
+
+describe('main-website booking auto-converts a matching offer-page lead', () => {
+  test('ad lead → books on the website (same phone) → marked joined + Meta Purchase, once', () => {
+    const h = harness({}, false); // real (fake-Razorpay) keys, so Purchase is reported
+    const meta = fakeMeta(h);
+    const t = h.login();
+    // an ad lead leaves a call-back request on the offer page
+    ok(h.api('POST', '/leads', { body: { name: 'Divya Rao', phone: '9876500011', eventId: 'lead_divya0001', ...track } }), 201);
+    assert.equal(meta.events.at(-1).event_name, 'Lead');
+    // later she books on the MAIN website checkout with the same WhatsApp number (different format)
+    const booking = rzpBook(h, { plan: '3-month', over: { whatsapp: '+91 98765 00011' } }).booking;
+    ok(booking, 201);
+    const lead = ok(h.api('GET', '/leads', { token: t })).items.find((l) => l.phone === '9876500011');
+    assert.equal(lead.status, 'converted');
+    assert.equal(lead.bookingId, booking.data.bookingId);
+    assert.ok(lead.valuePaise > 0);
+    const pur = meta.events.filter((e) => e.event_name === 'Purchase');
+    assert.equal(pur.length, 1, 'exactly one Purchase');
+    assert.equal(pur[0].event_id, 'pur_' + booking.data.paymentId);
+    assert.equal(pur[0].user_data.fbc, track.fbc, 'ad attribution carried from the first click');
+    // a second booking by the same person does not double-count
+    rzpBook(h, { plan: '1-month', over: { whatsapp: '9876500011', email: 'divya2@example.com' } });
+    assert.equal(meta.events.filter((e) => e.event_name === 'Purchase').length, 1, 'no second Purchase');
+  });
+
+  test('a website booking with no matching lead does nothing (no Purchase)', () => {
+    const h = harness({}, false);
+    const meta = fakeMeta(h);
+    rzpBook(h, { plan: '1-month', over: { whatsapp: '9999900000' } });
+    assert.ok(!meta.events.some((e) => e.event_name === 'Purchase'));
+  });
+
+  test('offer-page payment does not also fire from the website path (test mode never reports)', () => {
+    const h = harness(); // mock payments
+    const meta = fakeMeta(h);
+    const t = h.login();
+    const o = ok(h.api('POST', '/offer/create-order', { body: { plan: '3-month', expectedAmountPaise: 399900, name: 'Meera Rao', phone: '9876500022', email: 'meera@example.com', batch: '6:30 PM', ...track } }), 201);
+    ok(h.api('POST', '/offer/verify', { body: { razorpay_order_id: o.id, razorpay_payment_id: o.mockPaymentId, razorpay_signature: o.mockSignature } }), 201);
+    const lead = ok(h.api('GET', '/leads', { token: t })).items.find((l) => l.phone === '9876500022');
+    assert.equal(lead.status, 'paid');
+    assert.ok(!meta.events.some((e) => e.event_name === 'Purchase'), 'test payment never reported');
+  });
+
+  test('reconcile path: website booking finalized by the trigger also converts the lead', () => {
+    const h = harness({}, false);
+    const meta = fakeMeta(h);
+    const t = h.login();
+    ok(h.api('POST', '/leads', { body: { name: 'Anita K', phone: '9876500033', eventId: 'lead_anita0001', ...track } }), 201);
+    const content = ok(h.get('/site-content'));
+    const amt = content.pricing.plans.find((p) => p.planId === '3-month').amountPaise;
+    const order = ok(h.api('POST', '/payment/create-order', { body: { plan: '3-month', expectedAmountPaise: amt, intake: intake({ whatsapp: '9876500033' }) } }), 201);
+    h.razorpay.pay(order.id, { status: 'captured' }); // customer paid but the browser closed
+    h.advance(3 * 60 * 1000);
+    assert.match(h.reconcile(), /1 booked/);
+    const lead = ok(h.api('GET', '/leads', { token: t })).items.find((l) => l.phone === '9876500033');
+    assert.equal(lead.status, 'converted');
+    assert.equal(meta.events.filter((e) => e.event_name === 'Purchase').length, 1);
   });
 });

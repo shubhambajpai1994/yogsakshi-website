@@ -32,6 +32,7 @@ const LEAD_MAX_PER_PHONE_ = 6; // per 10 min
 const LEAD_MAX_GLOBAL_ = 300; // per 10 min, whole page
 const LEAD_WINDOW_S_ = 600;
 const LEAD_MERGE_DAYS_ = 30; // same phone within 30 days → same lead row
+const LEAD_SITE_MATCH_DAYS_ = 60; // a booking on the main website converts an offer-page lead with the same phone within 60 days
 const META_GRAPH_ = 'https://graph.facebook.com/v21.0/';
 const META_SIGNALS_ = ['Lead', 'InitiateCheckout', 'Purchase', 'QualifiedLead'];
 
@@ -413,6 +414,47 @@ function offerAfterPaid_(order, booking) {
     signalLead_(lead, 'Purchase', 'pur_' + booking.razorpayPaymentId, { valuePaise: booking.amountPaise, plan: order.plan });
   } catch (e) {
     logEvent_('error', 'leads', 'Could not update the lead after payment', String(e && e.message ? e.message : e));
+  }
+}
+
+/**
+ * After a booking on the MAIN WEBSITE (not the offer page): if its phone matches an offer-page
+ * lead, mark the lead "joined" and send Meta a Purchase automatically — so ad leads who end up
+ * booking on yogsakshi.com count as a success with no manual step. The lead's own first-click
+ * data (fbc / fbp / campaign) is already stored, so Meta can still attribute it to the ad.
+ * Never fires for test bookings, and never twice for the same person.
+ */
+function leadAfterSiteBooking_(booking) {
+  try {
+    if (!booking || booking.mock) return;
+    if (!getSheet_('Leads', true)) return; // offer page / leads never set up
+    const phone = leadPhone10_(booking.whatsapp);
+    if (!phone) return;
+    const lead = withLock_(function () {
+      const table = readTable_('Leads', true);
+      const cutoff = Date.now() - LEAD_SITE_MATCH_DAYS_ * 86400000;
+      let row = null;
+      for (let i = table.rows.length - 1; i >= 0; i--) {
+        const r = table.rows[i];
+        if (leadPhone10_(r.rec.phone) === phone && (ms_(r.rec.createdAt) || 0) >= cutoff) {
+          row = r;
+          break;
+        }
+      }
+      if (!row) return null;
+      const sig = isObj_(row.rec.signals) ? row.rec.signals : {};
+      if (sig.Purchase && sig.Purchase.status === 'sent') return null; // already counted (offer-page pay or earlier)
+      return updateRow_('Leads', row, {
+        status: 'converted', paymentId: booking.razorpayPaymentId, bookingId: booking.id,
+        paidAt: booking.createdAt || nowIso_(), valuePaise: booking.amountPaise,
+        plan: row.rec.plan || (PLAN_IDS_.indexOf(booking.plan) >= 0 ? booking.plan : '') || '', updatedAt: nowIso_(),
+      });
+    });
+    if (!lead) return;
+    signalLead_(lead, 'Purchase', 'pur_' + booking.razorpayPaymentId, { valuePaise: booking.amountPaise, plan: lead.plan || undefined });
+    logEvent_('info', 'leads', 'Offer-page lead booked on the website → marked joined + Meta Purchase', { leadId: lead.id });
+  } catch (e) {
+    logEvent_('error', 'leads', 'Could not convert a lead after a website booking', String(e && e.message ? e.message : e));
   }
 }
 
