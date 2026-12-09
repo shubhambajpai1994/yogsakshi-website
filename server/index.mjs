@@ -25,6 +25,17 @@ const noCacheFor = (filePath) => {
   return /\.html$/.test(filePath) || base === 'config.js' || base === 'sw.js' || base === 'manifest.webmanifest';
 };
 
+// Standalone static pages (plain HTML with relative asset paths, not React routes) need a trailing
+// slash so "app.js" resolves to /offer/app.js. Redirect /offer -> /offer/ keeping the query (UTM tags).
+const STANDALONE_DIRS = new Set(['/offer']);
+app.use((req, res, next) => {
+  if (STANDALONE_DIRS.has(req.path)) {
+    const q = req.originalUrl.slice(req.path.length);
+    return res.redirect(301, req.path + '/' + q);
+  }
+  next();
+});
+
 // Hashed, content-addressed build assets: safe to cache forever.
 app.use('/assets', express.static(path.join(ROOT, 'assets'), { immutable: true, maxAge: '365d' }));
 
