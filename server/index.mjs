@@ -20,6 +20,19 @@ const ROOT = path.join(__dirname, '..', 'client', 'dist');
 const app = express();
 app.disable('x-powered-by');
 
+// Security headers (Hostinger's CDN adds only upgrade-insecure-requests). Safe for Razorpay, Meta Pixel
+// and embeds: HTTPS only, no camera/mic/location, no plugins, no <base> hijack, no framing by other sites.
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), usb=(), interest-cohort=()');
+  res.setHeader('Content-Security-Policy', "base-uri 'self'; object-src 'none'; frame-ancestors 'self'");
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  next();
+});
+
 const noCacheFor = (filePath) => {
   const base = path.basename(filePath);
   return /\.html$/.test(filePath) || base === 'config.js' || base === 'sw.js' || base === 'manifest.webmanifest';
